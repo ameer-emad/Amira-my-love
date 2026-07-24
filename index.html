@@ -348,7 +348,8 @@
             updateCartUI();
             closeOrderModal();
 
-            window.open(waUrl, '_blank');
+            // Direct redirect (Fixes iPhone / Safari block issue)
+            window.location.href = waUrl;
         }
 
         // Add Product
@@ -414,7 +415,7 @@
                 closePassModal();
                 document.getElementById('adminPanel').style.display = 'block';
                 document.getElementById('adminMenuOption').innerText = '🛠️ لوحة التحكم (مفتوحة)';
-                renderProducts(); // Refresh products display to show delete buttons
+                renderProducts();
             } else {
                 alert("الرقم السري غير صحيح!");
             }
@@ -424,7 +425,7 @@
             isAdminLoggedIn = false;
             document.getElementById('adminPanel').style.display = 'none';
             document.getElementById('adminMenuOption').innerText = '🔒 لوحة المالك';
-            renderProducts(); // Refresh products display to hide delete buttons
+            renderProducts();
         }
     </script>
 </body>
