@@ -9,7 +9,6 @@
     <!-- Firebase SDKs -->
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-storage-compat.js"></script>
 
     <style>
         :root {
@@ -71,7 +70,7 @@
 
         .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 25px; }
         .card { background: var(--card-bg); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color); display: flex; flex-direction: column; }
-        .card-img-wrapper { position: relative; width: 100%; height: 220px; background: #f0f0f0; cursor: pointer; }
+        .card-img-wrapper { position: relative; width: 100%; height: 220px; background: #f0f0f0; }
         .card-img { width: 100%; height: 100%; object-fit: cover; }
         .card-body { padding: 18px; display: flex; flex-direction: column; flex-grow: 1; }
         .card-title { font-size: 1.1rem; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
@@ -80,7 +79,6 @@
         .price-tag { font-size: 1.2rem; font-weight: 800; color: var(--primary); }
 
         .btn-add { background: var(--primary); color: #fff; border: none; padding: 10px 16px; border-radius: 10px; cursor: pointer; font-weight: 600; }
-        .btn-add.added { background: #27ae60 !important; color: white !important; }
 
         .admin-panel { display: none; background: white; padding: 25px; border-radius: var(--radius); box-shadow: var(--shadow-md); margin-bottom: 35px; border: 2px solid var(--accent); }
         .form-group { margin-bottom: 16px; }
@@ -96,11 +94,10 @@
 
     <header>
         <div class="brand-container">
-            <img id="storeLogo" src="" alt="شعار إستير" class="brand-logo" onerror="this.style.display='none'">
             <h1>إسْتِير | Ester</h1>
         </div>
         <div class="nav-btns">
-            <button class="btn-header" onclick="toggleCart()">🛒 السلة <span id="cartCount">0</span></button>
+            <button class="btn-header" onclick="alert('السلة فارغة حالياً')">🛒 السلة <span id="cartCount">0</span></button>
             <div style="position:relative;">
                 <button class="dots-btn" onclick="toggleDropdown(event)">⋮</button>
                 <div class="dropdown-menu" id="dropdownMenu">
@@ -114,7 +111,7 @@
         <!-- Admin Dashboard -->
         <div id="adminPanel" class="admin-panel">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
-                <h3>🛠️ لوحة تحكم المالك (مربوطة بالسحابة)</h3>
+                <h3>🛠️ لوحة تحكم المالك</h3>
                 <button onclick="logoutAdmin()" class="btn-add">⬅️ إغلاق اللوحة</button>
             </div>
 
@@ -129,21 +126,21 @@
                         <input type="number" id="pPrice" class="form-control" required placeholder="350">
                     </div>
                     <div class="form-group">
-                        <label>صورة المنتج من الموبايل 📷:</label>
-                        <input type="file" id="pFile" class="form-control" accept="image/*" required>
+                        <label>رابط صورة المنتج 🔗 (من ImgBB):</label>
+                        <input type="url" id="pImgUrl" class="form-control" required placeholder="https://i.ibb.co/...">
                     </div>
                 </div>
                 <div class="form-group">
                     <label>الوصف:</label>
                     <textarea id="pDesc" class="form-control" rows="2" placeholder="تفاصيل المنتج..."></textarea>
                 </div>
-                <button type="submit" id="saveBtn" class="btn-add" style="width:100%;">➕ رفع المنتج أونلاين لجميع الزبائن</button>
+                <button type="submit" id="saveBtn" class="btn-add" style="width:100%;">➕ إضافة المنتج للمتجر فوراً</button>
             </form>
         </div>
 
         <h2 class="section-title">✨ تشكيلة ديكورات وهدايا إستير</h2>
         <div class="grid" id="productGrid">
-            <p style="text-align:center; width:100%;">جاري تحميل المنتجات من السحابة...</p>
+            <p style="text-align:center; width:100%;">جاري تحميل المنتجات...</p>
         </div>
     </div>
 
@@ -158,7 +155,6 @@
     </div>
 
     <script>
-        // مفاتيح Firebase الخاصة بك
         const firebaseConfig = {
             apiKey: "AIzaSyD-EfbZ3De7WEFKgPOSWR6k5k2_4tFLyfA",
             authDomain: "ester-store-b9075.firebaseapp.com",
@@ -168,20 +164,18 @@
             appId: "1:946987528469:web:d0115700f3274b230b791c"
         };
 
-        // Initialize Firebase
         firebase.initializeApp(firebaseConfig);
         const db = firebase.firestore();
-        const storage = firebase.storage();
 
         let isAdminLoggedIn = false;
 
-        // Fetch products in real-time for ALL users
+        // Fetch products
         db.collection("products").onSnapshot((snapshot) => {
             const grid = document.getElementById('productGrid');
             grid.innerHTML = '';
             
             if(snapshot.empty) {
-                grid.innerHTML = '<p style="text-align:center; width:100%;">لا يوجد منتجات حالياً. أضف بعض المنتجات من لوحة المالك!</p>';
+                grid.innerHTML = '<p style="text-align:center; width:100%;">لا يوجد منتجات حالياً. اضغط على الثلاث نقاط بالأعلى وافتح لوحة المالك لإضافة منتجات!</p>';
                 return;
             }
 
@@ -193,7 +187,7 @@
                 card.className = 'card';
                 card.innerHTML = `
                     <div class="card-img-wrapper">
-                        <img src="${p.img}" class="card-img" alt="${p.name}">
+                        <img src="${p.img}" class="card-img" alt="${p.name}" onerror="this.src='https://via.placeholder.com/200'">
                     </div>
                     <div class="card-body">
                         <div class="card-title">${p.name}</div>
@@ -202,32 +196,26 @@
                             <div class="price-tag">${p.price} <span>ج.م</span></div>
                             <button class="btn-add" onclick="alert('تمت الإضافة للسلة!')">أضف 🛒</button>
                         </div>
-                        ${isAdminLoggedIn ? `<button onclick="deleteProduct('${id}')" style="background:#e74c3c; color:white; border:none; padding:6px; margin-top:10px; border-radius:8px; cursor:pointer;">🗑️ حذف من السحابة</button>` : ''}
+                        ${isAdminLoggedIn ? `<button onclick="deleteProduct('${id}')" style="background:#e74c3c; color:white; border:none; padding:8px; margin-top:10px; border-radius:8px; cursor:pointer;">🗑️ حذف المنتج</button>` : ''}
                     </div>
                 `;
                 grid.appendChild(card);
             });
         });
 
-        // Add Product to Firebase Storage & Firestore
+        // Add Product
         async function handleAddProduct(e) {
             e.preventDefault();
             const btn = document.getElementById('saveBtn');
-            btn.innerText = "جاري رفع الصورة والبيانات للسحابة... ⏳";
+            btn.innerText = "جاري الإضافة... ⏳";
             btn.disabled = true;
 
             const name = document.getElementById('pName').value;
             const price = parseFloat(document.getElementById('pPrice').value);
             const desc = document.getElementById('pDesc').value;
-            const file = document.getElementById('pFile').files[0];
+            const imgUrl = document.getElementById('pImgUrl').value;
 
             try {
-                // Upload Image to Firebase Storage
-                const storageRef = storage.ref(`products/${Date.now()}_${file.name}`);
-                await storageRef.put(file);
-                const imgUrl = await storageRef.getDownloadURL();
-
-                // Save product to Firestore Database
                 await db.collection("products").add({
                     name: name,
                     price: price,
@@ -236,23 +224,22 @@
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
 
-                alert("تم رفع المنتج بنجاح وأصبح متاحاً فوراً لجميع الزبائن!");
+                alert("تم إضافة المنتج بنجاح وأصبح متاحاً للزبائن!");
                 e.target.reset();
             } catch (error) {
-                alert("حدث خطأ أثناء الرفع: " + error.message);
+                alert("حدث خطأ: " + error.message);
             } finally {
-                btn.innerText = "➕ رفع المنتج أونلاين لجميع الزبائن";
+                btn.innerText = "➕ إضافة المنتج للمتجر فوراً";
                 btn.disabled = false;
             }
         }
 
         function deleteProduct(id) {
-            if(confirm("هل أنت تأكد من حذف هذا المنتج نهائياً لكل الزبائن؟")) {
+            if(confirm("هل أنت تأكد من حذف هذا المنتج؟")) {
                 db.collection("products").doc(id).delete();
             }
         }
 
-        // Admin Security
         function toggleDropdown(e) {
             e.stopPropagation();
             const menu = document.getElementById('dropdownMenu');
