@@ -88,7 +88,6 @@
         .modal-content { background: white; width: 90%; max-width: 480px; border-radius: 20px; padding: 28px; position: relative; }
         .close-btn { position: absolute; top: 18px; left: 20px; font-size: 1.4rem; cursor: pointer; }
 
-        /* Cart Styling */
         .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee; }
     </style>
 </head>
@@ -128,7 +127,7 @@
                         <input type="number" id="pPrice" class="form-control" required placeholder="350">
                     </div>
                     <div class="form-group">
-                        <label>رابط الصورة (ImgBB أو أي رابط):</label>
+                        <label>رابط الصورة (ImgBB Direct link):</label>
                         <input type="url" id="pImgUrl" class="form-control" required placeholder="https://i.ibb.co/...">
                     </div>
                 </div>
@@ -151,14 +150,39 @@
         <div class="modal-content">
             <span class="close-btn" onclick="closeCartModal()">&times;</span>
             <h3>🛒 سلة المشتريات</h3>
-            <div id="cartItems" style="margin:20px 0; max-height:250px; overflow-y:auto;">
+            <div id="cartItems" style="margin:15px 0; max-height:200px; overflow-y:auto;">
                 <p style="text-align:center; color:#777;">السلة فارغة حالياً</p>
             </div>
             <div style="display:flex; justify-content:space-between; font-weight:bold; font-size:1.1rem; margin-bottom:15px;">
                 <span>الإجمالي:</span>
                 <span id="cartTotal">0 ج.م</span>
             </div>
-            <button class="btn-add" style="width:100%; background:#27ae60;" onclick="alert('شكراً لطلبك! سيتم التواصل معك لإتمام الطلب.')">تأكيد الطلب 🚀</button>
+            <button class="btn-add" style="width:100%; background:#27ae60;" onclick="openOrderForm()">متابعة إتمام الطلب 📝</button>
+        </div>
+    </div>
+
+    <!-- Customer Order Form Modal -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeOrderModal()">&times;</span>
+            <h3>📋 بيانات إرسال الطلب</h3>
+            <p style="font-size:0.85rem; color:#666; margin-bottom:15px;">برجاء ملء البيانات للتواصل معك وتأكيد الشحن:</p>
+            
+            <form onsubmit="sendOrderToWhatsApp(event)">
+                <div class="form-group">
+                    <label>الاسم بالكامل:</label>
+                    <input type="text" id="custName" class="form-control" required placeholder="أحمد محمد">
+                </div>
+                <div class="form-group">
+                    <label>رقم التليفون / الواتساب:</label>
+                    <input type="tel" id="custPhone" class="form-control" required placeholder="010xxxxxxxx">
+                </div>
+                <div class="form-group">
+                    <label>العنوان بالتفصيل:</label>
+                    <textarea id="custAddress" class="form-control" rows="2" required placeholder="المدينة - الشارع - رقم المبنى"></textarea>
+                </div>
+                <button type="submit" class="btn-add" style="width:100%; background:#25D366; color:white; font-size:1rem;">📲 إرسال الطلب عبر الواتساب</button>
+            </form>
         </div>
     </div>
 
@@ -173,6 +197,8 @@
     </div>
 
     <script>
+        const OWNER_WHATSAPP_NUMBER = "201555074697"; // 👈 تم تحديث رقمك بنجاح
+
         const firebaseConfig = {
             apiKey: "AIzaSyD-EfbZ3De7WEFKgPOSWR6k5k2_4tFLyfA",
             authDomain: "ester-store-b9075.firebaseapp.com",
@@ -188,22 +214,13 @@
         let isAdminLoggedIn = false;
         let cart = [];
 
-        // Clean ImgBB URL if user pastes page URL instead of direct image URL
-        function cleanImageUrl(url) {
-            if (url.includes("ibb.co") && !url.match(/\.(jpeg|jpg|gif|png|webp)$/i)) {
-                // convert page link to direct link format fallback
-                return url; 
-            }
-            return url;
-        }
-
         // Fetch products
         db.collection("products").onSnapshot((snapshot) => {
             const grid = document.getElementById('productGrid');
             grid.innerHTML = '';
             
             if(snapshot.empty) {
-                grid.innerHTML = '<p style="text-align:center; width:100%;">لا يوجد منتجات حالياً. افتح لوحة المالك لإضافة منتجات!</p>';
+                grid.innerHTML = '<p style="text-align:center; width:100%;">لا يوجد منتجات حالياً.</p>';
                 return;
             }
 
@@ -235,7 +252,7 @@
         function addToCart(name, price) {
             cart.push({ name, price });
             updateCartUI();
-            alert(`تمت إضافة "${name}" إلى السلة بنجاح!`);
+            alert(`تمت إضافة "${name}" إلى السلة!`);
         }
 
         function updateCartUI() {
@@ -256,7 +273,7 @@
                 html += `
                     <div class="cart-item">
                         <span>${item.name}</span>
-                        <span><b>${item.price} ج.م</b> <button onclick="removeFromCart(${index})" style="background:none; border:none; color:red; cursor:pointer; margin-right:5px;">❌</button></span>
+                        <span><b>${item.price} ج.م</b> <button onclick="removeFromCart(${index})" style="background:none; border:none; color:red; cursor:pointer;">❌</button></span>
                     </div>
                 `;
             });
@@ -272,6 +289,62 @@
 
         function openCartModal() { document.getElementById('cartModal').style.display = 'flex'; }
         function closeCartModal() { document.getElementById('cartModal').style.display = 'none'; }
+
+        function openOrderForm() {
+            if(cart.length === 0) {
+                alert("السلة فارغة، أضف بعض المنتجات أولاً!");
+                return;
+            }
+            closeCartModal();
+            document.getElementById('orderModal').style.display = 'flex';
+        }
+        function closeOrderModal() { document.getElementById('orderModal').style.display = 'none'; }
+
+        // Send Order
+        async function sendOrderToWhatsApp(e) {
+            e.preventDefault();
+            const name = document.getElementById('custName').value;
+            const phone = document.getElementById('custPhone').value;
+            const address = document.getElementById('custAddress').value;
+
+            let itemsList = "";
+            let total = 0;
+            cart.forEach((item, i) => {
+                itemsList += `${i+1}. ${item.name} - ${item.price} ج.م\n`;
+                total += item.price;
+            });
+
+            // Save order to Firestore as well
+            try {
+                await db.collection("orders").add({
+                    customerName: name,
+                    phone: phone,
+                    address: address,
+                    items: cart,
+                    total: total,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+            } catch (err) { console.log(err); }
+
+            // Format WhatsApp Message
+            const msg = `🛍️ *طلب جديد من متجر إستير* 🛍️\n\n` +
+                        `👤 *الاسم:* ${name}\n` +
+                        `📞 *التليفون:* ${phone}\n` +
+                        `📍 *العنوان:* ${address}\n\n` +
+                        `📦 *الطلبات:*\n${itemsList}\n` +
+                        `💰 *الإجمالي:* ${total} ج.م`;
+
+            const encodedMsg = encodeURIComponent(msg);
+            const waUrl = `https://wa.me/${OWNER_WHATSAPP_NUMBER}?text=${encodedMsg}`;
+
+            // Reset cart
+            cart = [];
+            updateCartUI();
+            closeOrderModal();
+
+            // Open WhatsApp
+            window.open(waUrl, '_blank');
+        }
 
         // Add Product
         async function handleAddProduct(e) {
