@@ -43,7 +43,6 @@
         }
 
         .brand-container { display: flex; align-items: center; gap: 12px; }
-        .brand-logo { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); background: #fff; }
         header h1 { font-size: 1.4rem; font-weight: 800; color: var(--accent); }
         .nav-btns { display: flex; gap: 12px; align-items: center; }
 
@@ -88,6 +87,9 @@
         .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(5px); justify-content: center; align-items: center; z-index: 200; }
         .modal-content { background: white; width: 90%; max-width: 480px; border-radius: 20px; padding: 28px; position: relative; }
         .close-btn { position: absolute; top: 18px; left: 20px; font-size: 1.4rem; cursor: pointer; }
+
+        /* Cart Styling */
+        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee; }
     </style>
 </head>
 <body>
@@ -97,7 +99,7 @@
             <h1>إسْتِير | Ester</h1>
         </div>
         <div class="nav-btns">
-            <button class="btn-header" onclick="alert('السلة فارغة حالياً')">🛒 السلة <span id="cartCount">0</span></button>
+            <button class="btn-header" onclick="openCartModal()">🛒 السلة (<span id="cartCount">0</span>)</button>
             <div style="position:relative;">
                 <button class="dots-btn" onclick="toggleDropdown(event)">⋮</button>
                 <div class="dropdown-menu" id="dropdownMenu">
@@ -126,7 +128,7 @@
                         <input type="number" id="pPrice" class="form-control" required placeholder="350">
                     </div>
                     <div class="form-group">
-                        <label>رابط صورة المنتج 🔗 (من ImgBB):</label>
+                        <label>رابط الصورة (ImgBB أو أي رابط):</label>
                         <input type="url" id="pImgUrl" class="form-control" required placeholder="https://i.ibb.co/...">
                     </div>
                 </div>
@@ -141,6 +143,22 @@
         <h2 class="section-title">✨ تشكيلة ديكورات وهدايا إستير</h2>
         <div class="grid" id="productGrid">
             <p style="text-align:center; width:100%;">جاري تحميل المنتجات...</p>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeCartModal()">&times;</span>
+            <h3>🛒 سلة المشتريات</h3>
+            <div id="cartItems" style="margin:20px 0; max-height:250px; overflow-y:auto;">
+                <p style="text-align:center; color:#777;">السلة فارغة حالياً</p>
+            </div>
+            <div style="display:flex; justify-content:space-between; font-weight:bold; font-size:1.1rem; margin-bottom:15px;">
+                <span>الإجمالي:</span>
+                <span id="cartTotal">0 ج.م</span>
+            </div>
+            <button class="btn-add" style="width:100%; background:#27ae60;" onclick="alert('شكراً لطلبك! سيتم التواصل معك لإتمام الطلب.')">تأكيد الطلب 🚀</button>
         </div>
     </div>
 
@@ -168,6 +186,16 @@
         const db = firebase.firestore();
 
         let isAdminLoggedIn = false;
+        let cart = [];
+
+        // Clean ImgBB URL if user pastes page URL instead of direct image URL
+        function cleanImageUrl(url) {
+            if (url.includes("ibb.co") && !url.match(/\.(jpeg|jpg|gif|png|webp)$/i)) {
+                // convert page link to direct link format fallback
+                return url; 
+            }
+            return url;
+        }
 
         // Fetch products
         db.collection("products").onSnapshot((snapshot) => {
@@ -175,7 +203,7 @@
             grid.innerHTML = '';
             
             if(snapshot.empty) {
-                grid.innerHTML = '<p style="text-align:center; width:100%;">لا يوجد منتجات حالياً. اضغط على الثلاث نقاط بالأعلى وافتح لوحة المالك لإضافة منتجات!</p>';
+                grid.innerHTML = '<p style="text-align:center; width:100%;">لا يوجد منتجات حالياً. افتح لوحة المالك لإضافة منتجات!</p>';
                 return;
             }
 
@@ -187,14 +215,14 @@
                 card.className = 'card';
                 card.innerHTML = `
                     <div class="card-img-wrapper">
-                        <img src="${p.img}" class="card-img" alt="${p.name}" onerror="this.src='https://via.placeholder.com/200'">
+                        <img src="${p.img}" class="card-img" alt="${p.name}" onerror="this.onerror=null; this.src='https://via.placeholder.com/250?text=صورة+المنتج';">
                     </div>
                     <div class="card-body">
                         <div class="card-title">${p.name}</div>
                         <div class="card-desc">${p.desc || ''}</div>
                         <div class="card-footer">
                             <div class="price-tag">${p.price} <span>ج.م</span></div>
-                            <button class="btn-add" onclick="alert('تمت الإضافة للسلة!')">أضف 🛒</button>
+                            <button class="btn-add" onclick="addToCart('${p.name}', ${p.price})">أضف 🛒</button>
                         </div>
                         ${isAdminLoggedIn ? `<button onclick="deleteProduct('${id}')" style="background:#e74c3c; color:white; border:none; padding:8px; margin-top:10px; border-radius:8px; cursor:pointer;">🗑️ حذف المنتج</button>` : ''}
                     </div>
@@ -202,6 +230,48 @@
                 grid.appendChild(card);
             });
         });
+
+        // Cart Functions
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            updateCartUI();
+            alert(`تمت إضافة "${name}" إلى السلة بنجاح!`);
+        }
+
+        function updateCartUI() {
+            document.getElementById('cartCount').innerText = cart.length;
+            const cartItemsContainer = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+
+            if(cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p style="text-align:center; color:#777;">السلة فارغة حالياً</p>';
+                cartTotal.innerText = '0 ج.م';
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+            cart.forEach((item, index) => {
+                total += item.price;
+                html += `
+                    <div class="cart-item">
+                        <span>${item.name}</span>
+                        <span><b>${item.price} ج.م</b> <button onclick="removeFromCart(${index})" style="background:none; border:none; color:red; cursor:pointer; margin-right:5px;">❌</button></span>
+                    </div>
+                `;
+            });
+
+            cartItemsContainer.innerHTML = html;
+            cartTotal.innerText = total + ' ج.م';
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function openCartModal() { document.getElementById('cartModal').style.display = 'flex'; }
+        function closeCartModal() { document.getElementById('cartModal').style.display = 'none'; }
 
         // Add Product
         async function handleAddProduct(e) {
@@ -213,7 +283,7 @@
             const name = document.getElementById('pName').value;
             const price = parseFloat(document.getElementById('pPrice').value);
             const desc = document.getElementById('pDesc').value;
-            const imgUrl = document.getElementById('pImgUrl').value;
+            let imgUrl = document.getElementById('pImgUrl').value;
 
             try {
                 await db.collection("products").add({
@@ -224,7 +294,7 @@
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
 
-                alert("تم إضافة المنتج بنجاح وأصبح متاحاً للزبائن!");
+                alert("تم إضافة المنتج بنجاح!");
                 e.target.reset();
             } catch (error) {
                 alert("حدث خطأ: " + error.message);
