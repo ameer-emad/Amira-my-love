@@ -89,6 +89,9 @@
         .close-btn { position: absolute; top: 18px; left: 20px; font-size: 1.4rem; cursor: pointer; }
 
         .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee; }
+        
+        .btn-delete { background: #e74c3c; color: white; border: none; padding: 10px; margin-top: 12px; border-radius: 8px; cursor: pointer; font-weight: bold; width: 100%; transition: 0.2s; }
+        .btn-delete:hover { background: #c0392b; }
     </style>
 </head>
 <body>
@@ -102,7 +105,7 @@
             <div style="position:relative;">
                 <button class="dots-btn" onclick="toggleDropdown(event)">⋮</button>
                 <div class="dropdown-menu" id="dropdownMenu">
-                    <div class="dropdown-item" onclick="promptAdminLogin()">🔒 لوحة المالك</div>
+                    <div class="dropdown-item" id="adminMenuOption" onclick="promptAdminLogin()">🔒 لوحة المالك</div>
                 </div>
             </div>
         </div>
@@ -113,7 +116,7 @@
         <div id="adminPanel" class="admin-panel">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
                 <h3>🛠️ لوحة تحكم المالك</h3>
-                <button onclick="logoutAdmin()" class="btn-add">⬅️ إغلاق اللوحة</button>
+                <button onclick="logoutAdmin()" class="btn-add" style="background:#e74c3c;">⬅️ تسجيل الخروج</button>
             </div>
 
             <form onsubmit="handleAddProduct(event)">
@@ -127,7 +130,7 @@
                         <input type="number" id="pPrice" class="form-control" required placeholder="350">
                     </div>
                     <div class="form-group">
-                        <label>رابط الصورة (ImgBB Direct link):</label>
+                        <label>رابط الصورة (Direct link):</label>
                         <input type="url" id="pImgUrl" class="form-control" required placeholder="https://i.ibb.co/...">
                     </div>
                 </div>
@@ -197,7 +200,7 @@
     </div>
 
     <script>
-        const OWNER_WHATSAPP_NUMBER = "201555074697"; // 👈 تم تحديث رقمك بنجاح
+        const OWNER_WHATSAPP_NUMBER = "201555074697";
 
         const firebaseConfig = {
             apiKey: "AIzaSyD-EfbZ3De7WEFKgPOSWR6k5k2_4tFLyfA",
@@ -213,18 +216,24 @@
 
         let isAdminLoggedIn = false;
         let cart = [];
+        let cachedProducts = [];
 
-        // Fetch products
+        // Fetch & Render Products
         db.collection("products").onSnapshot((snapshot) => {
+            cachedProducts = snapshot;
+            renderProducts();
+        });
+
+        function renderProducts() {
             const grid = document.getElementById('productGrid');
             grid.innerHTML = '';
             
-            if(snapshot.empty) {
+            if(!cachedProducts || cachedProducts.empty) {
                 grid.innerHTML = '<p style="text-align:center; width:100%;">لا يوجد منتجات حالياً.</p>';
                 return;
             }
 
-            snapshot.forEach((doc) => {
+            cachedProducts.forEach((doc) => {
                 const p = doc.data();
                 const id = doc.id;
                 
@@ -241,12 +250,12 @@
                             <div class="price-tag">${p.price} <span>ج.م</span></div>
                             <button class="btn-add" onclick="addToCart('${p.name}', ${p.price})">أضف 🛒</button>
                         </div>
-                        ${isAdminLoggedIn ? `<button onclick="deleteProduct('${id}')" style="background:#e74c3c; color:white; border:none; padding:8px; margin-top:10px; border-radius:8px; cursor:pointer;">🗑️ حذف المنتج</button>` : ''}
+                        ${isAdminLoggedIn ? `<button class="btn-delete" onclick="deleteProduct('${id}')">🗑️ حذف المنتج</button>` : ''}
                     </div>
                 `;
                 grid.appendChild(card);
             });
-        });
+        }
 
         // Cart Functions
         function addToCart(name, price) {
@@ -314,7 +323,6 @@
                 total += item.price;
             });
 
-            // Save order to Firestore as well
             try {
                 await db.collection("orders").add({
                     customerName: name,
@@ -326,7 +334,6 @@
                 });
             } catch (err) { console.log(err); }
 
-            // Format WhatsApp Message
             const msg = `🛍️ *طلب جديد من متجر إستير* 🛍️\n\n` +
                         `👤 *الاسم:* ${name}\n` +
                         `📞 *التليفون:* ${phone}\n` +
@@ -337,12 +344,10 @@
             const encodedMsg = encodeURIComponent(msg);
             const waUrl = `https://wa.me/${OWNER_WHATSAPP_NUMBER}?text=${encodedMsg}`;
 
-            // Reset cart
             cart = [];
             updateCartUI();
             closeOrderModal();
 
-            // Open WhatsApp
             window.open(waUrl, '_blank');
         }
 
@@ -377,9 +382,12 @@
             }
         }
 
+        // Delete Product
         function deleteProduct(id) {
-            if(confirm("هل أنت تأكد من حذف هذا المنتج؟")) {
-                db.collection("products").doc(id).delete();
+            if(confirm("هل أنت متأكد من حذف هذا المنتج؟")) {
+                db.collection("products").doc(id).delete()
+                .then(() => alert("تم حذف المنتج بنجاح!"))
+                .catch((err) => alert("خطأ أثناء الحذف: " + err.message));
             }
         }
 
@@ -391,7 +399,11 @@
 
         function promptAdminLogin() {
             document.getElementById('dropdownMenu').style.display = 'none';
-            document.getElementById('passwordModal').style.display = 'flex';
+            if(isAdminLoggedIn) {
+                document.getElementById('adminPanel').style.display = 'block';
+            } else {
+                document.getElementById('passwordModal').style.display = 'flex';
+            }
         }
 
         function closePassModal() { document.getElementById('passwordModal').style.display = 'none'; }
@@ -401,6 +413,8 @@
                 isAdminLoggedIn = true;
                 closePassModal();
                 document.getElementById('adminPanel').style.display = 'block';
+                document.getElementById('adminMenuOption').innerText = '🛠️ لوحة التحكم (مفتوحة)';
+                renderProducts(); // Refresh products display to show delete buttons
             } else {
                 alert("الرقم السري غير صحيح!");
             }
@@ -409,6 +423,8 @@
         function logoutAdmin() {
             isAdminLoggedIn = false;
             document.getElementById('adminPanel').style.display = 'none';
+            document.getElementById('adminMenuOption').innerText = '🔒 لوحة المالك';
+            renderProducts(); // Refresh products display to hide delete buttons
         }
     </script>
 </body>
