@@ -1,432 +1,380 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>إسْتِير | Ester - للقطع والديكورات الفاخرة</title>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Firebase SDKs -->
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff8f3">
+<title>لما توحشيني يا أميرة ❤️</title>
 
-    <style>
-        :root {
-            --primary: #1a2a3a;
-            --accent: #d4af37;
-            --accent-hover: #b59228;
-            --bg-color: #faf8f5;
-            --card-bg: #ffffff;
-            --text-color: #2c3e50;
-            --text-muted: #7f8c8d;
-            --border-color: #eef2f5;
-            --shadow-sm: 0 4px 12px rgba(0,0,0,0.03);
-            --shadow-md: 0 8px 25px rgba(0,0,0,0.08);
-            --radius: 16px;
-        }
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajawal', sans-serif; }
-        body { background-color: var(--bg-color); color: var(--text-color); padding-bottom: 80px; }
-
-        header {
-            background: rgba(26, 42, 58, 0.95);
-            backdrop-filter: blur(10px);
-            color: #fff;
-            padding: 12px 24px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-        }
-
-        .brand-container { display: flex; align-items: center; gap: 12px; }
-        header h1 { font-size: 1.4rem; font-weight: 800; color: var(--accent); }
-        .nav-btns { display: flex; gap: 12px; align-items: center; }
-
-        .btn-header {
-            background: rgba(255,255,255,0.08);
-            border: 1px solid rgba(212, 175, 55, 0.4);
-            color: #fff;
-            padding: 8px 16px;
-            border-radius: 30px;
-            cursor: pointer;
-            font-size: 0.9rem;
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .dots-btn { background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; padding: 5px 10px; }
-        .dropdown-menu { display: none; position: absolute; left: 0; top: 40px; background: white; border-radius: 12px; box-shadow: var(--shadow-md); min-width: 150px; z-index: 150; }
-        .dropdown-item { padding: 12px 16px; color: var(--text-color); font-weight: 600; cursor: pointer; }
-        
-        .container { max-width: 1050px; margin: 35px auto; padding: 0 20px; }
-        .section-title { font-size: 1.4rem; font-weight: 800; color: var(--primary); margin-bottom: 20px; }
-
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 25px; }
-        .card { background: var(--card-bg); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color); display: flex; flex-direction: column; }
-        .card-img-wrapper { position: relative; width: 100%; height: 220px; background: #f0f0f0; }
-        .card-img { width: 100%; height: 100%; object-fit: cover; }
-        .card-body { padding: 18px; display: flex; flex-direction: column; flex-grow: 1; }
-        .card-title { font-size: 1.1rem; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
-        .card-desc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px; flex-grow: 1; }
-        .card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px dashed var(--border-color); }
-        .price-tag { font-size: 1.2rem; font-weight: 800; color: var(--primary); }
-
-        .btn-add { background: var(--primary); color: #fff; border: none; padding: 10px 16px; border-radius: 10px; cursor: pointer; font-weight: 600; }
-
-        .admin-panel { display: none; background: white; padding: 25px; border-radius: var(--radius); box-shadow: var(--shadow-md); margin-bottom: 35px; border: 2px solid var(--accent); }
-        .form-group { margin-bottom: 16px; }
-        .form-group label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 6px; }
-        .form-control { width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 10px; }
-
-        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(5px); justify-content: center; align-items: center; z-index: 200; }
-        .modal-content { background: white; width: 90%; max-width: 480px; border-radius: 20px; padding: 28px; position: relative; }
-        .close-btn { position: absolute; top: 18px; left: 20px; font-size: 1.4rem; cursor: pointer; }
-
-        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee; }
-        
-        .btn-delete { background: #e74c3c; color: white; border: none; padding: 10px; margin-top: 12px; border-radius: 8px; cursor: pointer; font-weight: bold; width: 100%; transition: 0.2s; }
-        .btn-delete:hover { background: #c0392b; }
-    </style>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#fff8f3;color:#754b59;
+ font-family:'Cairo',sans-serif;overflow-x:hidden;
+}
+button{font-family:inherit;cursor:pointer}
+.ambient{
+ position:fixed;width:250px;height:250px;
+ border-radius:50%;filter:blur(70px);
+ opacity:.35;pointer-events:none;
+}
+.ambient.one{background:#f4d7df;top:-100px;right:-100px}
+.ambient.two{background:#f5e6d8;bottom:-100px;left:-100px}
+main{position:relative}
+.home{max-width:950px;margin:auto;padding:18px}
+header{
+ display:flex;align-items:center;gap:12px;
+ padding:10px 5px 20px;border-bottom:1px solid #efdfe0;
+}
+.logo{
+ width:42px;height:42px;border-radius:14px;
+ background:#f3dfe3;display:grid;place-items:center;
+ font-size:25px;color:#bd788a;
+}
+.brand{font:700 19px 'Amiri'}
+.brand small{display:block;font:10px 'Cairo';color:#b69a9d}
+.music{
+ margin-right:auto;border:1px solid #efdde0;
+ background:#fffaf8;color:#966b77;
+ border-radius:30px;padding:10px;font-size:11px;
+}
+.hero{
+ text-align:center;padding:38px 10px 25px;
+}
+.eyebrow{
+ color:#bd8b97;font-size:10px;
+ letter-spacing:2px;direction:ltr;
+}
+h1{
+ font:700 43px/1.5 'Amiri';
+ color:#653b4b;margin:12px 0;
+}
+h1 span{color:#c77f91}
+.hero p{font-size:13px;color:#94777d;line-height:2}
+.heart-art{
+ width:115px;height:115px;margin:35px auto;
+ border-radius:38% 62% 55% 45%;
+ transform:rotate(-45deg);
+ background:linear-gradient(145deg,#e9b6c0,#ca8395);
+ box-shadow:0 20px 50px #d99aa866;
+ display:grid;place-items:center;color:white;font-size:55px;
+}
+.heart-art span{transform:rotate(45deg)}
+.section{padding:30px 5%}
+.section h2{
+ font:700 29px 'Amiri';margin:5px 0;color:#653b4b;
+}
+.section p{font-size:12px;color:#a1878b}
+.card{
+ width:100%;text-align:right;padding:25px;
+ border:1px solid #ecd8d9;border-radius:22px;
+ background:linear-gradient(115deg,#fffdf9,#f9eeee);
+ color:#754b59;box-shadow:0 14px 40px #875d6710;
+}
+.seal{
+ width:45px;height:45px;border-radius:50%;
+ background:#d99aa8;color:white;display:grid;
+ place-items:center;font-size:23px;margin-bottom:12px;
+}
+.card h3{font:700 24px 'Amiri';margin:0}
+.card small{color:#b18d94}
+.memories{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
+}
+.memory{
+ border:1px solid #f0e1e0;border-radius:18px;
+ overflow:hidden;background:#fffdfb;
+}
+.photo{
+ height:140px;background:linear-gradient(135deg,#f5e4e4,#f8efea);
+ display:grid;place-items:center;
+ color:#c28c98;font-size:36px;
+}
+.photo small{font-size:10px}
+.info{padding:12px}
+.info h3{font:700 19px 'Amiri';margin:0}
+.info p{margin:3px 0;font-size:10px}
+.surprise{
+ text-align:center;margin:25px 2%;
+ padding:35px 15px;border-radius:24px;
+ background:linear-gradient(135deg,#f7e8e8,#fff5ef);
+ border:1px solid #efdadd;
+}
+.surprise h2{font:700 29px 'Amiri'}
+.primary{
+ border:0;border-radius:14px;
+ background:linear-gradient(135deg,#d99aa8,#c77d91);
+ color:white;padding:14px 25px;
+ font-weight:bold;box-shadow:0 9px 22px #d69aaa55;
+}
+footer{
+ text-align:center;border-top:1px solid #efdfdf;
+ padding:30px 10px;color:#b89ba0;
+}
+footer h3{font:700 22px 'Amiri';color:#754b59}
+.modal{
+ position:fixed;inset:0;background:#49323b88;
+ backdrop-filter:blur(5px);display:none;
+ place-items:center;padding:20px;z-index:5;
+}
+.modal.show{display:grid}
+.modal-content{
+ position:relative;width:100%;max-width:420px;
+ padding:35px 25px;text-align:center;
+ background:#fffaf6;border:1px solid #efd8dc;
+ border-radius:25px;animation:appear .3s ease;
+}
+.modal-content h2{font:700 29px 'Amiri'}
+.modal-content p{font-size:14px;line-height:2;color:#94777d}
+.close{
+ position:absolute;top:8px;left:15px;
+ border:0;background:none;color:#b68b94;font-size:27px;
+}
+.floating{
+ position:fixed;bottom:-30px;pointer-events:none;
+ color:#d99aa8;animation:float 7s linear forwards;
+ z-index:10;
+}
+@keyframes float{
+ 0%{transform:translateY(0);opacity:0}
+ 15%{opacity:.6}
+ 100%{transform:translateY(-110vh);opacity:0}
+}
+@keyframes appear{
+ from{opacity:0;transform:scale(.9)}
+ to{opacity:1;transform:scale(1)}
+}
+@media(max-width:500px){
+ h1{font-size:37px}
+ .home{padding:14px}
+ .section{padding:25px 2%}
+ .photo{height:120px}
+}
+</style>
 </head>
+
 <body>
 
-    <header>
-        <div class="brand-container">
-            <h1>إسْتِير | Ester</h1>
-        </div>
-        <div class="nav-btns">
-            <button class="btn-header" onclick="openCartModal()">🛒 السلة (<span id="cartCount">0</span>)</button>
-            <div style="position:relative;">
-                <button class="dots-btn" onclick="toggleDropdown(event)">⋮</button>
-                <div class="dropdown-menu" id="dropdownMenu">
-                    <div class="dropdown-item" id="adminMenuOption" onclick="promptAdminLogin()">🔒 لوحة المالك</div>
-                </div>
-            </div>
-        </div>
-    </header>
+<div class="ambient one"></div>
+<div class="ambient two"></div>
 
-    <div class="container">
-        <!-- Admin Dashboard -->
-        <div id="adminPanel" class="admin-panel">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
-                <h3>🛠️ لوحة تحكم المالك</h3>
-                <button onclick="logoutAdmin()" class="btn-add" style="background:#e74c3c;">⬅️ تسجيل الخروج</button>
-            </div>
+<main class="home">
 
-            <form onsubmit="handleAddProduct(event)">
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
-                    <div class="form-group">
-                        <label>اسم المنتج:</label>
-                        <input type="text" id="pName" class="form-control" required placeholder="طقم فازات كلاسيك">
-                    </div>
-                    <div class="form-group">
-                        <label>السعر (ج.م):</label>
-                        <input type="number" id="pPrice" class="form-control" required placeholder="350">
-                    </div>
-                    <div class="form-group">
-                        <label>رابط الصورة (Direct link):</label>
-                        <input type="url" id="pImgUrl" class="form-control" required placeholder="https://i.ibb.co/...">
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label>الوصف:</label>
-                    <textarea id="pDesc" class="form-control" rows="2" placeholder="تفاصيل المنتج..."></textarea>
-                </div>
-                <button type="submit" id="saveBtn" class="btn-add" style="width:100%;">➕ إضافة المنتج للمتجر فوراً</button>
-            </form>
-        </div>
+<header>
+ <div class="logo">♡</div>
+ <div class="brand">
+  مكان أميرة
+  <small>مساحتك الصغيرة</small>
+ </div>
+ <button class="music" id="musicBtn">♫ شغّلي الموسيقى</button>
+</header>
 
-        <h2 class="section-title">✨ تشكيلة ديكورات وهدايا إستير</h2>
-        <div class="grid" id="productGrid">
-            <p style="text-align:center; width:100%;">جاري تحميل المنتجات...</p>
-        </div>
-    </div>
+<section class="hero">
+ <div class="eyebrow">WELCOME TO YOUR LITTLE CORNER</div>
 
-    <!-- Cart Modal -->
-    <div id="cartModal" class="modal">
-        <div class="modal-content">
-            <span class="close-btn" onclick="closeCartModal()">&times;</span>
-            <h3>🛒 سلة المشتريات</h3>
-            <div id="cartItems" style="margin:15px 0; max-height:200px; overflow-y:auto;">
-                <p style="text-align:center; color:#777;">السلة فارغة حالياً</p>
-            </div>
-            <div style="display:flex; justify-content:space-between; font-weight:bold; font-size:1.1rem; margin-bottom:15px;">
-                <span>الإجمالي:</span>
-                <span id="cartTotal">0 ج.م</span>
-            </div>
-            <button class="btn-add" style="width:100%; background:#27ae60;" onclick="openOrderForm()">متابعة إتمام الطلب 📝</button>
-        </div>
-    </div>
+ <h1>
+ أهلاً بأجمل
+ <span>أميرة</span>
+ في الدنيا ❤️
+ </h1>
 
-    <!-- Customer Order Form Modal -->
-    <div id="orderModal" class="modal">
-        <div class="modal-content">
-            <span class="close-btn" onclick="closeOrderModal()">&times;</span>
-            <h3>📋 بيانات إرسال الطلب</h3>
-            <p style="font-size:0.85rem; color:#666; margin-bottom:15px;">برجاء ملء البيانات للتواصل معك وتأكيد الشحن:</p>
-            
-            <form onsubmit="sendOrderToWhatsApp(event)">
-                <div class="form-group">
-                    <label>الاسم بالكامل:</label>
-                    <input type="text" id="custName" class="form-control" required placeholder="أحمد محمد">
-                </div>
-                <div class="form-group">
-                    <label>رقم التليفون / الواتساب:</label>
-                    <input type="tel" id="custPhone" class="form-control" required placeholder="010xxxxxxxx">
-                </div>
-                <div class="form-group">
-                    <label>العنوان بالتفصيل:</label>
-                    <textarea id="custAddress" class="form-control" rows="2" required placeholder="المدينة - الشارع - رقم المبنى"></textarea>
-                </div>
-                <button type="submit" class="btn-add" style="width:100%; background:#25D366; color:white; font-size:1rem;">📲 إرسال الطلب عبر الواتساب</button>
-            </form>
-        </div>
-    </div>
+ <p>
+ لو يومك تقيل أو محتاجة تبتسمي
+ أو حتى وحشك الكلام الحلو
+ المكان ده معمول عشانك
+ </p>
 
-    <!-- Password Modal -->
-    <div id="passwordModal" class="modal">
-        <div class="modal-content" style="max-width:350px; text-align:center;">
-            <span class="close-btn" onclick="closePassModal()">&times;</span>
-            <h3>🔒 دخول المالك</h3>
-            <input type="password" id="passInput" class="form-control" placeholder="الرقم السري" style="text-align:center; margin:15px 0;">
-            <button class="btn-add" style="width:100%;" onclick="verifyPassword()">دخول</button>
-        </div>
-    </div>
+ <div class="heart-art"><span>♥</span></div>
 
-    <script>
-        const OWNER_WHATSAPP_NUMBER = "201555074697";
+ <p>مكان صغير معمول بحب عشانك إنتي بس</p>
+</section>
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyD-EfbZ3De7WEFKgPOSWR6k5k2_4tFLyfA",
-            authDomain: "ester-store-b9075.firebaseapp.com",
-            projectId: "ester-store-b9075",
-            storageBucket: "ester-store-b9075.firebasestorage.app",
-            messagingSenderId: "946987528469",
-            appId: "1:946987528469:web:d0115700f3274b230b791c"
-        };
+<section class="section" id="letter">
+ <div class="eyebrow">01 / A LITTLE LETTER</div>
+ <h2>جواب صغير ليكي 💌</h2>
+ <p>افتحي الجواب كل ما تحتاجي تسمعي كلام حلو</p>
 
-        firebase.initializeApp(firebaseConfig);
-        const db = firebase.firestore();
+ <button class="card" onclick="showLetter()">
+  <div class="seal">♥</div>
+  <h3>رسالة مخصوص ليكي</h3>
+  <small>اضغطي هنا عشان تفتحيها</small>
+ </button>
+</section>
 
-        let isAdminLoggedIn = false;
-        let cart = [];
-        let cachedProducts = [];
+<section class="section">
+ <div class="eyebrow">02 / OUR LITTLE WORLD</div>
+ <h2>حكاياتنا الحلوة ❤️</h2>
+ <p>مساحة لذكرياتنا وصورنا اللي ليها حكاية</p>
 
-        // Fetch & Render Products
-        db.collection("products").onSnapshot((snapshot) => {
-            cachedProducts = snapshot;
-            renderProducts();
-        });
+ <div class="memories">
 
-        function renderProducts() {
-            const grid = document.getElementById('productGrid');
-            grid.innerHTML = '';
-            
-            if(!cachedProducts || cachedProducts.empty) {
-                grid.innerHTML = '<p style="text-align:center; width:100%;">لا يوجد منتجات حالياً.</p>';
-                return;
-            }
+  <div class="memory">
+   <div class="photo">♡<small>صورتنا هنا</small></div>
+   <div class="info">
+    <h3>أول حكاية</h3>
+    <p>مكان لصورة وذكرى من أيامنا</p>
+   </div>
+  </div>
 
-            cachedProducts.forEach((doc) => {
-                const p = doc.data();
-                const id = doc.id;
-                
-                const card = document.createElement('div');
-                card.className = 'card';
-                card.innerHTML = `
-                    <div class="card-img-wrapper">
-                        <img src="${p.img}" class="card-img" alt="${p.name}" onerror="this.onerror=null; this.src='https://via.placeholder.com/250?text=صورة+المنتج';">
-                    </div>
-                    <div class="card-body">
-                        <div class="card-title">${p.name}</div>
-                        <div class="card-desc">${p.desc || ''}</div>
-                        <div class="card-footer">
-                            <div class="price-tag">${p.price} <span>ج.م</span></div>
-                            <button class="btn-add" onclick="addToCart('${p.name}', ${p.price})">أضف 🛒</button>
-                        </div>
-                        ${isAdminLoggedIn ? `<button class="btn-delete" onclick="deleteProduct('${id}')">🗑️ حذف المنتج</button>` : ''}
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
-        }
+  <div class="memory">
+   <div class="photo">✿<small>صورتنا هنا</small></div>
+   <div class="info">
+    <h3>يوم مميز</h3>
+    <p>تفصيلة صغيرة عمرها ما تتنسي</p>
+   </div>
+  </div>
 
-        // Cart Functions
-        function addToCart(name, price) {
-            cart.push({ name, price });
-            updateCartUI();
-            alert(`تمت إضافة "${name}" إلى السلة!`);
-        }
+  <div class="memory">
+   <div class="photo">♡<small>صورتنا هنا</small></div>
+   <div class="info">
+    <h3>ضحكة من القلب</h3>
+    <p>لحظة تستاهل نرجعلها</p>
+   </div>
+  </div>
 
-        function updateCartUI() {
-            document.getElementById('cartCount').innerText = cart.length;
-            const cartItemsContainer = document.getElementById('cartItems');
-            const cartTotal = document.getElementById('cartTotal');
+  <div class="memory">
+   <div class="photo">♥<small>صورتنا هنا</small></div>
+   <div class="info">
+    <h3>أحلامنا</h3>
+    <p>كل اللي مستنيين نعيشه سوا</p>
+   </div>
+  </div>
 
-            if(cart.length === 0) {
-                cartItemsContainer.innerHTML = '<p style="text-align:center; color:#777;">السلة فارغة حالياً</p>';
-                cartTotal.innerText = '0 ج.م';
-                return;
-            }
+ </div>
+</section>
 
-            let html = '';
-            let total = 0;
-            cart.forEach((item, index) => {
-                total += item.price;
-                html += `
-                    <div class="cart-item">
-                        <span>${item.name}</span>
-                        <span><b>${item.price} ج.م</b> <button onclick="removeFromCart(${index})" style="background:none; border:none; color:red; cursor:pointer;">❌</button></span>
-                    </div>
-                `;
-            });
+<section class="surprise">
+ <div class="eyebrow">03 / A LITTLE SURPRISE</div>
+ <h2>محتاجة جرعة حب؟</h2>
+ <p>اضغطي على الزر وسيبي المفاجأة تيجي لوحدها</p>
+ <button class="primary" onclick="surprise()">
+  فاجئيني يا دنيا ♡
+ </button>
+</section>
 
-            cartItemsContainer.innerHTML = html;
-            cartTotal.innerText = total + ' ج.م';
-        }
+<footer>
+ <div style="font-size:25px">♥</div>
+ <h3>فيه حاجات كتير حلوة لسه مستنيانا</h3>
+ <div>Always yours · Amir & Amira</div>
+</footer>
 
-        function removeFromCart(index) {
-            cart.splice(index, 1);
-            updateCartUI();
-        }
+</main>
 
-        function openCartModal() { document.getElementById('cartModal').style.display = 'flex'; }
-        function closeCartModal() { document.getElementById('cartModal').style.display = 'none'; }
+<div class="modal" id="modal">
+ <div class="modal-content">
+  <button class="close" onclick="closeModal()">×</button>
+  <div style="font-size:30px;color:#d69aa7">✿</div>
+  <h2 id="modalTitle">رسالة ليكي</h2>
+  <p id="modalText"></p>
+  <div style="font-size:25px;color:#d69aa7">♡</div>
+ </div>
+</div>
 
-        function openOrderForm() {
-            if(cart.length === 0) {
-                alert("السلة فارغة، أضف بعض المنتجات أولاً!");
-                return;
-            }
-            closeCartModal();
-            document.getElementById('orderModal').style.display = 'flex';
-        }
-        function closeOrderModal() { document.getElementById('orderModal').style.display = 'none'; }
+<script>
 
-        // Send Order
-        async function sendOrderToWhatsApp(e) {
-            e.preventDefault();
-            const name = document.getElementById('custName').value;
-            const phone = document.getElementById('custPhone').value;
-            const address = document.getElementById('custAddress').value;
+// رسائل مؤقتة للتجربة - هنغيرها برسائلك الحقيقية لاحقاً
+const messages=[
+ "إنتي تستاهلي يوم حلو وضحكة من قلبك ❤️",
+ "افتكري دايماً إن فيه حد شايفك أجمل تفاصيل يومه.",
+ "ابتسمي يا أميرة، ضحكتك بتحلي الدنيا.",
+ "حتى وإحنا بعيد، فيه قلب دايماً قريب منك.",
+ "إنتي أجمل اختيار اختاره قلبي."
+];
 
-            let itemsList = "";
-            let total = 0;
-            cart.forEach((item, i) => {
-                itemsList += `${i+1}. ${item.name} - ${item.price} ج.م\n`;
-                total += item.price;
-            });
+function openModal(title,text){
+ document.getElementById("modalTitle").innerText=title;
+ document.getElementById("modalText").innerText=text;
+ document.getElementById("modal").classList.add("show");
+}
 
-            try {
-                await db.collection("orders").add({
-                    customerName: name,
-                    phone: phone,
-                    address: address,
-                    items: cart,
-                    total: total,
-                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
-                });
-            } catch (err) { console.log(err); }
+function closeModal(){
+ document.getElementById("modal").classList.remove("show");
+}
 
-            const msg = `🛍️ *طلب جديد من متجر إستير* 🛍️\n\n` +
-                        `👤 *الاسم:* ${name}\n` +
-                        `📞 *التليفون:* ${phone}\n` +
-                        `📍 *العنوان:* ${address}\n\n` +
-                        `📦 *الطلبات:*\n${itemsList}\n` +
-                        `💰 *الإجمالي:* ${total} ج.م`;
+function showLetter(){
+ openModal(
+  "جواب صغير ليكي ❤️",
+  "هنا هنكتب جوابك الحقيقي في المرحلة التانية، كلام من القلب مخصوص لأميرة."
+ );
+}
 
-            const encodedMsg = encodeURIComponent(msg);
-            const waUrl = `https://wa.me/${OWNER_WHATSAPP_NUMBER}?text=${encodedMsg}`;
+function surprise(){
+ const random=Math.floor(Math.random()*messages.length);
+ openModal("مفاجأة صغيرة يا أميرة ❤️",messages[random]);
+}
 
-            cart = [];
-            updateCartUI();
-            closeOrderModal();
+document.getElementById("modal").addEventListener("click",function(e){
+ if(e.target===this)closeModal();
+});
 
-            // Direct redirect (Fixes iPhone / Safari block issue)
-            window.location.href = waUrl;
-        }
+// موسيقى هادئة أصلية
+let audio=null,timer=null,playing=false,index=0;
+const notes=[261.63,329.63,392,329.63,293.66,349.23,440,349.23];
 
-        // Add Product
-        async function handleAddProduct(e) {
-            e.preventDefault();
-            const btn = document.getElementById('saveBtn');
-            btn.innerText = "جاري الإضافة... ⏳";
-            btn.disabled = true;
+function playNote(){
+ if(!audio || audio.state!=="running")return;
 
-            const name = document.getElementById('pName').value;
-            const price = parseFloat(document.getElementById('pPrice').value);
-            const desc = document.getElementById('pDesc').value;
-            let imgUrl = document.getElementById('pImgUrl').value;
+ const now=audio.currentTime;
+ const osc=audio.createOscillator();
+ const gain=audio.createGain();
 
-            try {
-                await db.collection("products").add({
-                    name: name,
-                    price: price,
-                    desc: desc,
-                    img: imgUrl,
-                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
-                });
+ osc.type="sine";
+ osc.frequency.value=notes[index%notes.length];
 
-                alert("تم إضافة المنتج بنجاح!");
-                e.target.reset();
-            } catch (error) {
-                alert("حدث خطأ: " + error.message);
-            } finally {
-                btn.innerText = "➕ إضافة المنتج للمتجر فوراً";
-                btn.disabled = false;
-            }
-        }
+ gain.gain.setValueAtTime(.0001,now);
+ gain.gain.exponentialRampToValueAtTime(.035,now+.12);
+ gain.gain.exponentialRampToValueAtTime(.0001,now+1.7);
 
-        // Delete Product
-        function deleteProduct(id) {
-            if(confirm("هل أنت متأكد من حذف هذا المنتج؟")) {
-                db.collection("products").doc(id).delete()
-                .then(() => alert("تم حذف المنتج بنجاح!"))
-                .catch((err) => alert("خطأ أثناء الحذف: " + err.message));
-            }
-        }
+ osc.connect(gain);
+ gain.connect(audio.destination);
 
-        function toggleDropdown(e) {
-            e.stopPropagation();
-            const menu = document.getElementById('dropdownMenu');
-            menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
-        }
+ osc.start(now);
+ osc.stop(now+1.8);
+ index++;
+}
 
-        function promptAdminLogin() {
-            document.getElementById('dropdownMenu').style.display = 'none';
-            if(isAdminLoggedIn) {
-                document.getElementById('adminPanel').style.display = 'block';
-            } else {
-                document.getElementById('passwordModal').style.display = 'flex';
-            }
-        }
+document.getElementById("musicBtn").onclick=async function(){
 
-        function closePassModal() { document.getElementById('passwordModal').style.display = 'none'; }
+ if(!audio){
+  const Audio=window.AudioContext||window.webkitAudioContext;
+  if(!Audio)return;
+  audio=new Audio();
+ }
 
-        function verifyPassword() {
-            if (document.getElementById('passInput').value === "2000") {
-                isAdminLoggedIn = true;
-                closePassModal();
-                document.getElementById('adminPanel').style.display = 'block';
-                document.getElementById('adminMenuOption').innerText = '🛠️ لوحة التحكم (مفتوحة)';
-                renderProducts();
-            } else {
-                alert("الرقم السري غير صحيح!");
-            }
-        }
+ if(!playing){
+  await audio.resume();
+  playing=true;
+  playNote();
+  timer=setInterval(playNote,850);
+  this.innerText="♫ إيقاف الموسيقى";
+ }else{
+  playing=false;
+  clearInterval(timer);
+  await audio.suspend();
+  this.innerText="♫ شغّلي الموسيقى";
+ }
+};
 
-        function logoutAdmin() {
-            isAdminLoggedIn = false;
-            document.getElementById('adminPanel').style.display = 'none';
-            document.getElementById('adminMenuOption').innerText = '🔒 لوحة المالك';
-            renderProducts();
-        }
-    </script>
+// قلوب متحركة
+function floatingHearts(){
+ for(let i=0;i<8;i++){
+  setTimeout(()=>{
+   const heart=document.createElement("span");
+   heart.className="floating";
+   heart.innerText=Math.random()>.5?"♡":"♥";
+   heart.style.left=(Math.random()*90)+"%";
+   heart.style.fontSize=(15+Math.random()*15)+"px";
+   document.body.appendChild(heart);
+   setTimeout(()=>heart.remove(),8000);
+  },i*400);
+ }
+}
+floatingHearts();
+
+</script>
+
 </body>
 </html>
