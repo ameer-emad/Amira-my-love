@@ -143,8 +143,16 @@ h1 span{color:#c77f91}
  position:absolute;inset:0;display:grid;place-items:center;
  align-content:center;gap:4px;background:linear-gradient(135deg,#f5e4e4,#f8efea);
 }
+.photo .fallback::after{
+ content:"";width:18px;height:18px;margin:2px auto 0;
+ border-radius:50%;border:2px solid #e3b9c3;border-top-color:#b96d82;
+ animation:spinPulse 1s linear infinite;
+}
 .photo img.loaded + .fallback{display:none}
 .photo small{font-size:10px}
+@keyframes spinPulse{
+ to{transform:rotate(360deg)}
+}
 .info{padding:12px}
 .info h3{font:700 19px 'Amiri';margin:0}
 .info p{margin:4px 0 0;font-size:11px;color:#8e7278;line-height:1.6}
@@ -158,39 +166,58 @@ h1 span{color:#c77f91}
 }
 .surprise h2{font:700 29px 'Amiri';margin:6px 0;color:#653b4b}
 .wheel-stage{
- position:relative;width:190px;height:190px;margin:22px auto 24px;
+ position:relative;width:246px;height:246px;margin:22px auto 24px;
  display:grid;place-items:center;
 }
 .wheel-pointer{
- position:absolute;top:-10px;left:50%;transform:translateX(-50%);
+ position:absolute;top:-11px;left:50%;transform:translateX(-50%);
  width:0;height:0;
- border-left:10px solid transparent;
- border-right:10px solid transparent;
- border-top:18px solid #b9697f;
- z-index:4;filter:drop-shadow(0 3px 6px #875d6733);
+ border-left:11px solid transparent;
+ border-right:11px solid transparent;
+ border-top:19px solid #b9697f;
+ z-index:5;filter:drop-shadow(0 3px 6px #875d6733);
 }
 .love-wheel{
- width:100%;height:100%;border-radius:50%;
+ position:relative;width:100%;height:100%;border-radius:50%;
  background:conic-gradient(
-  #f4d5de 0deg 45deg,
-  #fce9dc 45deg 90deg,
-  #e8bcc9 90deg 135deg,
-  #f8dfd6 135deg 180deg,
-  #f4d5de 180deg 225deg,
-  #fce9dc 225deg 270deg,
-  #e8bcc9 270deg 315deg,
-  #f8dfd6 315deg 360deg
+  #f6d9e2 0deg 45deg,
+  #fdecdf 45deg 90deg,
+  #ecc2cf 90deg 135deg,
+  #fae2d9 135deg 180deg,
+  #f6d9e2 180deg 225deg,
+  #fdecdf 225deg 270deg,
+  #ecc2cf 270deg 315deg,
+  #fae2d9 315deg 360deg
  );
  border:4px solid #fffdfb;
  box-shadow:0 14px 35px #875d6722,inset 0 0 0 2px #ebd0d6;
  display:grid;place-items:center;
- transition:transform 2.6s cubic-bezier(.18,.86,.24,1);
+ transition:transform 2.7s cubic-bezier(.18,.86,.24,1);
 }
-.love-wheel::before{
- content:"";position:absolute;inset:18px;border-radius:50%;
- border:1px dashed #c8879988;pointer-events:none;
+.wheel-dividers{
+ position:absolute;inset:0;border-radius:50%;pointer-events:none;
+ background:repeating-conic-gradient(
+  from -0.6deg,
+  #d8a7b4 0deg 1.2deg,
+  transparent 1.2deg 45deg
+ );
+ opacity:.65;
+}
+.wheel-labels{
+ position:absolute;inset:0;border-radius:50%;pointer-events:none;
+}
+.wheel-slice-label{
+ position:absolute;top:50%;left:50%;
+ transform-origin:0 0;
+ text-align:center;color:#653b4b;
+ font-size:11px;font-weight:700;line-height:1.25;
+ text-shadow:0 1px 1px #fffdfb88;
+}
+.wheel-slice-label span{
+ display:block;font-size:14px;margin-top:2px;
 }
 .wheel-hub{
+ position:relative;z-index:3;
  width:74px;height:74px;border-radius:50%;
  background:#fffdfb;border:2px solid #e4c2ca;
  box-shadow:0 6px 18px #875d671a;
@@ -226,19 +253,21 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
  border-radius:25px;animation:appear .3s ease;
 }
 .modal-content.photo-modal{
- max-width:720px;padding:26px;text-align:right;
+ max-width:740px;padding:26px;text-align:right;
 }
 .photo-modal-grid{
- display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:center;
+ display:grid;grid-template-columns:1.15fr 1fr;gap:22px;align-items:center;
 }
 .photo-modal-img-wrap{
  border-radius:18px;overflow:hidden;
- background:linear-gradient(135deg,#f5e4e4,#f8efea);
- border:1px solid #eed6da;min-height:240px;
+ background:linear-gradient(135deg,#f7ecee,#fbf3ee);
+ border:1px solid #eed6da;min-height:240px;max-height:56vh;
  display:grid;place-items:center;position:relative;
+ touch-action:pan-y;user-select:none;
 }
 .photo-modal-img-wrap img{
- width:100%;max-height:400px;object-fit:cover;display:block;
+ width:100%;height:100%;max-height:56vh;
+ object-fit:contain;display:block;
 }
 .photo-modal-caption{
  padding:6px 4px;
@@ -290,7 +319,8 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
 @media(max-width:680px){
  .modal-content.photo-modal{padding:22px 18px}
  .photo-modal-grid{grid-template-columns:1fr;gap:14px}
- .photo-modal-img-wrap{min-height:200px}
+ .photo-modal-img-wrap{min-height:200px;max-height:46vh}
+ .photo-modal-img-wrap img{max-height:46vh}
  .photo-modal-caption{text-align:center}
 }
 @media(max-width:500px){
@@ -298,6 +328,9 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
  .home{padding:14px}
  .section{padding:25px 2%}
  .photo{height:135px}
+ .wheel-stage{width:224px;height:224px}
+ .wheel-slice-label{font-size:10px}
+ .wheel-slice-label span{font-size:13px}
 }
 </style>
 </head>
@@ -383,6 +416,8 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
  <div class="wheel-stage">
   <div class="wheel-pointer"></div>
   <div class="love-wheel" id="loveWheel">
+   <div class="wheel-dividers"></div>
+   <div class="wheel-labels" id="wheelLabels"></div>
    <div class="wheel-hub">
     <span>♡</span>
     <small>حظ أميرة</small>
@@ -415,7 +450,7 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
   </div>
   <div id="photoModalBody" style="display:none">
    <div class="photo-modal-grid">
-    <div class="photo-modal-img-wrap">
+    <div class="photo-modal-img-wrap" id="photoSwipeArea">
      <img id="photoModalImg" src="" alt="" onload="this.style.display='block'" onerror="this.style.display='none'">
      <div id="photoModalIcon" style="font-size:44px;color:#c28c98">♡</div>
     </div>
@@ -434,14 +469,23 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
 </div>
 
 <script>
-// كلمة السر للدخول
-const PASSCODE = "17102026";
+// تحقق غير مباشر لكلمة السر حتى لا تظهر نصاً صريحاً في مصدر الصفحة
+const PASS_DIGEST = 68275640;
+
+function computePassDigest(str){
+ let h = 2166136261;
+ for(let i = 0; i < str.length; i++){
+  h ^= str.charCodeAt(i);
+  h = Math.imul(h, 16777619);
+ }
+ return (h >>> 0) % 100000000;
+}
 
 document.getElementById("unlockForm").addEventListener("submit", function(e){
  e.preventDefault();
  const val = document.getElementById("passInput").value.trim();
  const err = document.getElementById("passError");
- if(val === PASSCODE){
+ if(computePassDigest(val) === PASS_DIGEST){
   err.innerText = "";
   document.getElementById("lockScreen").classList.add("unlocked");
   document.getElementById("mainContent").classList.add("visible");
@@ -557,6 +601,18 @@ const mainLetterText = `يا بنوتي وروح قلبي ❤️ لو في يو�
 
 بحبك يا بنوتي وبحب كل حلم فيه انتي وبحب حتى تفاصيلنا الصغيرة اللي محدش يفهمها غيرنا ولو قريتي الرسالة دي في يوم مش حلو افتكري إن أجمل أيامنا لسه جاية وإن أنا نفسي أكون سبب في أحلى ضحكة على وشك ❤️😘`;
 
+// كلمات وإيموجي أقسام عجلة الحظ
+const wheelSlices = [
+ { word: "حبيبتي", emoji: "❤️" },
+ { word: "روحي", emoji: "✨" },
+ { word: "قلبي", emoji: "💕" },
+ { word: "عمري", emoji: "🌸" },
+ { word: "بنوتي", emoji: "😘" },
+ { word: "أماني", emoji: "🤍" },
+ { word: "نور عيني", emoji: "🌟" },
+ { word: "فرحتي", emoji: "🥰" }
+];
+
 // رسائل قصيرة متنوعة من مواقفكم وكلامكم
 const momentMessages = [
  "مقابلتنا الأولى: من أول لحظة شفتك فيها والقلب عرف إنك البداية الصح لكل حاجة حلوة في حياتي ❤️",
@@ -568,6 +624,23 @@ const momentMessages = [
  "ستيفن وإيلا: تخيل شكل بيتنا والضحك والدلع بتاع أم أوميمة مع ستيفن وإيلا... أيام حلوة جاية بإذن ربنا ❤️",
  "ستيفن وإيلا: كل حلم بنضحك عليه النهاردة هو خطوة في بيتنا اللي هنبنيه سوا بإيدينا وبحبنا ❤️"
 ];
+
+function renderWheelLabels(){
+ const container = document.getElementById("wheelLabels");
+ const sliceDeg = 360 / wheelSlices.length;
+ const radius = window.innerWidth <= 500 ? 78 : 88;
+ container.innerHTML = wheelSlices.map((item, idx) => {
+  const angle = idx * sliceDeg + sliceDeg / 2;
+  return `
+   <div class="wheel-slice-label" style="transform: rotate(${angle}deg) translateY(-${radius}px) rotate(-${angle}deg) translate(-50%, -50%);">
+    ${item.word}
+    <span>${item.emoji}</span>
+   </div>
+  `;
+ }).join("");
+}
+renderWheelLabels();
+window.addEventListener("resize", renderWheelLabels);
 
 const modalEl = document.getElementById("modal");
 const modalBoxEl = document.getElementById("modalBox");
@@ -628,6 +701,25 @@ function stepMemory(delta){
  renderMemoryModal(nextIdx);
 }
 
+// دعم السحب باللمس للتنقل بين الصور داخل النافذة
+const swipeArea = document.getElementById("photoSwipeArea");
+let touchStartX = 0;
+swipeArea.addEventListener("touchstart", function(e){
+ if(e.touches.length === 1){
+  touchStartX = e.touches[0].clientX;
+ }
+}, { passive: true });
+
+swipeArea.addEventListener("touchend", function(e){
+ if(!touchStartX || !e.changedTouches.length) return;
+ const diffX = e.changedTouches[0].clientX - touchStartX;
+ touchStartX = 0;
+ if(Math.abs(diffX) > 42){
+  if(diffX > 0) stepMemory(-1);
+  else stepMemory(1);
+ }
+}, { passive: true });
+
 function closeModal(fromPopstate){
  if(!modalEl.classList.contains("show")) return;
  modalEl.classList.remove("show");
@@ -669,9 +761,11 @@ function spinLoveWheel(){
  }
  lastMsgIndex = randomIdx;
 
- const sliceAngle = 360 / momentMessages.length;
+ const sliceAngle = 360 / wheelSlices.length;
+ const targetSlice = randomIdx % wheelSlices.length;
+ const chosenWordObj = wheelSlices[targetSlice];
  const extraSpins = 4 + Math.floor(Math.random() * 3);
- const targetSliceCenter = randomIdx * sliceAngle + sliceAngle / 2;
+ const targetSliceCenter = targetSlice * sliceAngle + sliceAngle / 2;
  const normalizedCurrent = ((currentWheelDeg % 360) + 360) % 360;
  const delta = ((360 - targetSliceCenter - normalizedCurrent) % 360 + 360) % 360;
  currentWheelDeg += extraSpins * 360 + delta;
@@ -681,8 +775,8 @@ function spinLoveWheel(){
  setTimeout(() => {
   isSpinning = false;
   spinBtn.disabled = false;
-  openModal("حظ أميرة الحلو ❤️", momentMessages[randomIdx]);
- }, 2650);
+  openModal(`${chosenWordObj.word} ${chosenWordObj.emoji}`, momentMessages[randomIdx]);
+ }, 2750);
 }
 
 modalEl.addEventListener("click",function(e){
