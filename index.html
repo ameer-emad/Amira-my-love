@@ -13,6 +13,10 @@
 body{
  margin:0;background:#fff8f3;color:#754b59;
  font-family:'Cairo',sans-serif;overflow-x:hidden;
+ transition:background .4s ease,color .4s ease;
+}
+body.shy-theme{
+ background:#fdf5f6;color:#7c4a5b;
 }
 button{font-family:inherit;cursor:pointer}
 .ambient{
@@ -22,6 +26,8 @@ button{font-family:inherit;cursor:pointer}
 }
 .ambient.one{background:#f4d7df;top:-100px;right:-100px}
 .ambient.two{background:#f5e6d8;bottom:-100px;left:-100px}
+body.shy-theme .ambient.one{background:#f7cdd9;opacity:.45}
+body.shy-theme .ambient.two{background:#fce2d8;opacity:.45}
 
 /* شاشة كلمة السر */
 .lock-screen{
@@ -56,7 +62,7 @@ main{position:relative;display:none}
 main.visible{display:block}
 .home{max-width:950px;margin:auto;padding:18px}
 header{
- display:flex;align-items:center;gap:12px;
+ display:flex;align-items:center;gap:12px;flex-wrap:wrap;
  padding:10px 5px 20px;border-bottom:1px solid #efdfe0;
 }
 .logo{
@@ -66,14 +72,20 @@ header{
 }
 .brand{font:700 19px 'Amiri'}
 .brand small{display:block;font:10px 'Cairo';color:#b69a9d}
-.music{
- margin-right:auto;border:1px solid #efdde0;
+.header-actions{
+ margin-right:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.music,.ghost-btn{
+ border:1px solid #efdde0;
  background:#fffaf8;color:#966b77;
  border-radius:30px;padding:10px 14px;font-size:11px;
- transition:background .25s ease,color .25s ease;
+ transition:background .25s ease,color .25s ease,border-color .25s ease;
 }
 .music.playing{
  background:#f6e2e7;color:#653b4b;border-color:#dfb8c2;
+}
+.ghost-btn:hover{
+ background:#f9ecef;color:#653b4b;border-color:#e2c2ca;
 }
 .hero{
  text-align:center;padding:38px 10px 25px;
@@ -235,6 +247,63 @@ h1 span{color:#c77f91}
  font-weight:bold;box-shadow:0 9px 22px #d69aaa55;
 }
 .primary:disabled{opacity:.7;cursor:wait}
+
+/* صفحة طابع الكسوف والخجل (1982026) */
+.shy-page{
+ max-width:860px;margin:auto;padding:18px 18px 42px;
+ animation:appear .35s ease;
+}
+.shy-hero{
+ text-align:center;padding:34px 18px 28px;margin-top:18px;
+ border-radius:28px;
+ background:linear-gradient(145deg,#fff9fa,#f9e6ec);
+ border:1px solid #f0cfd8;
+ box-shadow:0 16px 40px #9b657714;
+}
+.shy-badge{
+ display:inline-block;padding:5px 14px;border-radius:30px;
+ background:#fbe3ea;color:#a85f75;font-size:11px;font-weight:700;
+ border:1px solid #ecc6d1;
+}
+.shy-hero h1{
+ font:700 40px/1.45 'Amiri';color:#6b3c4e;margin:12px 0 10px;
+}
+.shy-hero p{
+ max-width:560px;margin:auto;font-size:14px;line-height:2;color:#8a6270;
+}
+.shy-cards{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:22px;
+}
+.shy-card{
+ text-align:right;padding:22px;border-radius:22px;
+ background:linear-gradient(135deg,#fffdfd,#fdf1f4);
+ border:1px solid #efd3dc;color:#734556;
+ box-shadow:0 10px 26px #915f710f;
+ transition:transform .25s ease,border-color .25s ease;
+}
+.shy-card:hover{
+ transform:translateY(-3px);border-color:#dfaab9;
+}
+.shy-card .shy-icon{
+ font-size:24px;margin-bottom:8px;display:block;
+}
+.shy-card h3{
+ font:700 22px 'Amiri';margin:0 0 6px;color:#683b4c;
+}
+.shy-card p{
+ margin:0;font-size:12.5px;line-height:1.85;color:#8d6473;
+}
+.shy-note-box{
+ margin-top:22px;padding:26px 22px;border-radius:24px;text-align:center;
+ background:#fff9fa;border:1px dashed #e6b8c6;
+}
+.shy-note-box h3{
+ font:700 24px 'Amiri';margin:0 0 8px;color:#683b4c;
+}
+.shy-note-box p{
+ margin:0 auto 16px;max-width:540px;font-size:13px;line-height:1.95;color:#865d6c;
+}
+
 footer{
  text-align:center;border-top:1px solid #efdfdf;
  padding:30px 10px;color:#b89ba0;
@@ -322,10 +391,11 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
  .photo-modal-img-wrap{min-height:200px;max-height:46vh}
  .photo-modal-img-wrap img{max-height:46vh}
  .photo-modal-caption{text-align:center}
+ .shy-cards{grid-template-columns:1fr}
 }
 @media(max-width:500px){
- h1{font-size:37px}
- .home{padding:14px}
+ h1,.shy-hero h1{font-size:35px}
+ .home,.shy-page{padding:14px}
  .section{padding:25px 2%}
  .photo{height:135px}
  .wheel-stage{width:224px;height:224px}
@@ -357,6 +427,7 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
  </div>
 </div>
 
+<!-- الصفحة الرئيسية -->
 <main class="home" id="mainContent">
 
 <header>
@@ -365,7 +436,10 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
   مكان أميرة
   <small>مساحتك الصغيرة</small>
  </div>
- <button class="music" id="musicBtn">♫ شغّلي يا أميرة</button>
+ <div class="header-actions">
+  <button class="ghost-btn" id="lockAgainBtn" title="قفل الصفحة">🔒 قفل</button>
+  <button class="music" id="musicBtn">♫ شغّلي يا أميرة</button>
+ </div>
 </header>
 
 <section class="hero">
@@ -438,6 +512,50 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
 
 </main>
 
+<!-- صفحة خاصة بتاريخ 1982026: طابع الكسوف والخجل من بعض -->
+<main class="shy-page" id="shyPage">
+
+<header>
+ <div class="logo"> blush</div>
+ <div class="brand">
+  همس الكسوف
+  <small>لحظات خجل وابتسامة</small>
+ </div>
+ <div class="header-actions">
+  <button class="ghost-btn" id="shyBackToHome">↩ الرئيسية</button>
+  <button class="ghost-btn" id="shyLockBtn">🔒 قفل</button>
+  <button class="music" id="musicBtnShy">♫ شغّلي يا أميرة</button>
+ </div>
+</header>
+
+<section class="shy-hero">
+ <span class="shy-badge">✿ صفحة خاصة · كسوف وخجل</span>
+ <h1>لما الخجل يسبق الكلام والابتسامة تفضح القلب 🌸</h1>
+ <p>
+ فيه لحظات مش محتاجة كلام كتير، يكفي فيها نظرة خاطفة، ووش يقلب وردي من غير سبب واضح،
+ وضحكة مكتومة بنحاول نخبيها وإحنا أكتر اتنين عارفين إحساس بعض.
+ </p>
+</section>
+
+<section class="shy-cards" id="shyCardsGrid"></section>
+
+<section class="shy-note-box">
+ <h3>اعتراف صغير على الهادي 🤍</h3>
+ <p>
+ كسوفك وخجلك مني عمرهم ما ضايقوني، بالعكس دول أكتر حاجات بتخليني أحس إن قلبي لسه
+ فيه لهفة وبداية دافية كل يوم كأننا لسه بنكتشف بعض من جديد.
+ </p>
+ <button class="primary" onclick="openShyConfession()">اقرئي سر الكسوف ده 💕</button>
+</section>
+
+<footer>
+ <div style="font-size:24px">🌸</div>
+ <h3>خجل حلو بينا عمره ما بيقدم</h3>
+ <div>Always yours · Amir & Amira</div>
+</footer>
+
+</main>
+
 <!-- نافذة عرض الرسائل والمواقف -->
 <div class="modal" id="modal">
  <div class="modal-content" id="modalBox">
@@ -469,10 +587,6 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
 </div>
 
 <script>
-// كلمة السر للدخول
-const PASSCODE = "17102026";
-const PASS_DIGEST = computePassDigest(PASSCODE);
-
 function computePassDigest(str){
  let h = 2166136261;
  for(let i = 0; i < str.length; i++){
@@ -482,19 +596,112 @@ function computePassDigest(str){
  return (h >>> 0) % 100000000;
 }
 
+// التواريخ السرية المفعّلة (بدون عرضها في الواجهة)
+const ROUTE_MAP = {
+ [computePassDigest("17102026")]: "home",
+ [computePassDigest("1982026")]: "shy"
+};
+
+const lockScreenEl = document.getElementById("lockScreen");
+const mainContentEl = document.getElementById("mainContent");
+const shyPageEl = document.getElementById("shyPage");
+const passInputEl = document.getElementById("passInput");
+
+function switchRoute(routeName){
+ lockScreenEl.classList.add("unlocked");
+ mainContentEl.classList.remove("visible");
+ shyPageEl.classList.remove("visible");
+ document.body.classList.remove("shy-theme");
+
+ if(routeName === "shy"){
+  shyPageEl.classList.add("visible");
+  document.body.classList.add("shy-theme");
+ }else{
+  mainContentEl.classList.add("visible");
+ }
+ window.scrollTo({ top: 0, behavior: "smooth" });
+ floatingHearts();
+}
+
+function lockSite(){
+ mainContentEl.classList.remove("visible");
+ shyPageEl.classList.remove("visible");
+ document.body.classList.remove("shy-theme");
+ passInputEl.value = "";
+ lockScreenEl.classList.remove("unlocked");
+}
+
 document.getElementById("unlockForm").addEventListener("submit", function(e){
  e.preventDefault();
- const val = document.getElementById("passInput").value.trim();
+ const val = passInputEl.value.trim();
  const err = document.getElementById("passError");
- if(computePassDigest(val) === PASS_DIGEST){
+ const matchedRoute = ROUTE_MAP[computePassDigest(val)];
+ if(matchedRoute){
   err.innerText = "";
-  document.getElementById("lockScreen").classList.add("unlocked");
-  document.getElementById("mainContent").classList.add("visible");
-  floatingHearts();
+  switchRoute(matchedRoute);
  }else{
   err.innerText = "كلمة السر مش مظبوطة يا أميرة، جربي تاني ❤️";
  }
 });
+
+document.getElementById("lockAgainBtn").addEventListener("click", lockSite);
+document.getElementById("shyLockBtn").addEventListener("click", lockSite);
+document.getElementById("shyBackToHome").addEventListener("click", function(){
+ switchRoute("home");
+});
+
+// بيانات كروت صفحة الكسوف والخجل (1982026)
+const shyMoments = [
+ {
+  icon: "😳",
+  title: "نظرة ووش أحمر",
+  preview: "لما عيني تيجي في عينك فجأة وتحاولي تبصي في أي اتجاه تاني بس الابتسامة بتسبقك.",
+  full: "أحلى لحظة كسوف إنك تحاولي تبيني إنك عادية، وملامح وشك وهدوءك يكشفوا إنك متلبكة ومبسوطة في نفس الوقت 😳🌸"
+ },
+ {
+  icon: "🙈",
+  title: "ضحكة مستخبية",
+  preview: "الضحكة اللي بتحاولي تداريها بإيدك أو تنزلي وشك لتحت عشان ما أسمعهاش.",
+  full: "حتى وإنتي مخبية ضحكتك، صوتها وإحساسها بيوصلولي وبيخلوني أبتسم من غير ما أحس 🙈💕"
+ },
+ {
+  icon: "🌷",
+  title: "ارتباك الكلام",
+  preview: "لما الكلمة تقف على طرف لسانك من كتر الخجل والكسوف اللطيف.",
+  full: "مش لازم تقولي كلام كبير؛ سكاتك وخجلك في المواقف دي أرق وأجمل من ألف كلمة 🌷🤍"
+ },
+ {
+  icon: "✨",
+  title: "خجلنا اللي بيقرّبنا",
+  preview: "الخجل بينا مش حاجز، ده تفصيلة رقيقة بتفكرنا إن إحساسنا لسه طازة وحلو.",
+  full: "الجميل إن خجلنا من بعض عمره ما بعدنا، بالعكس بيخلي كل لقاء وكل كلمة ليها طعم خاص جداً ✨❤️"
+ }
+];
+
+function renderShyCards(){
+ const grid = document.getElementById("shyCardsGrid");
+ grid.innerHTML = shyMoments.map((card, i) => `
+  <button type="button" class="shy-card" onclick="openShyMoment(${i})">
+   <span class="shy-icon">${card.icon}</span>
+   <h3>${card.title}</h3>
+   <p>${card.preview}</p>
+  </button>
+ `).join("");
+}
+renderShyCards();
+
+function openShyMoment(index){
+ const item = shyMoments[index];
+ if(!item) return;
+ openModal(`${item.icon} ${item.title}`, item.full);
+}
+
+function openShyConfession(){
+ openModal(
+  "سر الكسوف والخجل 🌸",
+  "أكتر حاجة بحبها في كسوفك إنك بتحاولي تخبيه بس عينك وضحكتك بيقولوا كل حاجة.\n\nخليكي دايماً بنفس الرقة والخجل الحلو ده، عشان دول جزء أساسي من سحرك اللي بحبه كل يوم ❤️"
+ );
+}
 
 // بيانات الصور والذكريات (1.jpg إلى 10.jpg)
 const memoriesData = [
@@ -795,18 +1002,26 @@ document.addEventListener("keydown",function(e){
 
 // تشغيل ملف song.mp3 في الخلفية بدءاً من الثانية 15 (مع نغمة بديلة لو حصلت مشكلة تحميل)
 const bgSong = document.getElementById("bgSong");
-const musicBtn = document.getElementById("musicBtn");
+const musicButtons = [document.getElementById("musicBtn"), document.getElementById("musicBtnShy")].filter(Boolean);
 const START_SECOND = 15;
 let audioCtx = null, synthTimer = null, isPlaying = false, noteStep = 0;
 const fallbackNotes = [261.63, 329.63, 392.0, 329.63, 293.66, 349.23, 440.0, 349.23];
 
+function syncMusicButtons(){
+ musicButtons.forEach(btn => {
+  if(isPlaying){
+   btn.classList.add("playing");
+   btn.innerText = "♫ شغالة في الخلفية · إيقاف";
+  }else{
+   btn.classList.remove("playing");
+   btn.innerText = "♫ شغّلي يا أميرة";
+  }
+ });
+}
+
 function seekSongToStartSecond(){
  try{
-  if(bgSong.duration && bgSong.duration > START_SECOND){
-   bgSong.currentTime = START_SECOND;
-  }else{
-   bgSong.currentTime = START_SECOND;
-  }
+  bgSong.currentTime = START_SECOND;
  }catch(e){}
 }
 
@@ -847,11 +1062,10 @@ function stopFallbackSynth(){
  if(audioCtx && audioCtx.state === "running") audioCtx.suspend();
 }
 
-musicBtn.onclick = async function(){
+async function toggleBackgroundMusic(){
  if(!isPlaying){
   isPlaying = true;
-  musicBtn.classList.add("playing");
-  musicBtn.innerText = "♫ شغالة في الخلفية · إيقاف";
+  syncMusicButtons();
   seekSongToStartSecond();
   try{
    await bgSong.play();
@@ -861,12 +1075,15 @@ musicBtn.onclick = async function(){
   }
  }else{
   isPlaying = false;
-  musicBtn.classList.remove("playing");
-  musicBtn.innerText = "♫ شغّلي يا أميرة";
+  syncMusicButtons();
   bgSong.pause();
   stopFallbackSynth();
  }
-};
+}
+
+musicButtons.forEach(btn => {
+ btn.onclick = toggleBackgroundMusic;
+});
 
 // قلوب متحركة
 function floatingHearts(){
