@@ -793,10 +793,11 @@ document.addEventListener("keydown",function(e){
  }
 });
 
-// تشغيل ملف song.mp3 في الخلفية داخل الصفحة (مع نغمة بديلة لو حصلت مشكلة تحميل)
+// تشغيل ملف song.mp3 في الخلفية بعد 15 ثانية (مع نغمة بديلة لو حصلت مشكلة تحميل)
 const bgSong = document.getElementById("bgSong");
 const musicBtn = document.getElementById("musicBtn");
-let audioCtx = null, synthTimer = null, isPlaying = false, noteStep = 0;
+const DELAY_SECONDS = 15;
+let audioCtx = null, synthTimer = null, countdownTimer = null, isMusicActive = false, noteStep = 0;
 const fallbackNotes = [261.63, 329.63, 392.0, 329.63, 293.66, 349.23, 440.0, 349.23];
 
 function playFallbackNote(){
@@ -832,22 +833,52 @@ function stopFallbackSynth(){
  if(audioCtx && audioCtx.state === "running") audioCtx.suspend();
 }
 
-musicBtn.onclick = async function(){
- if(!isPlaying){
-  isPlaying = true;
+function clearMusicTimers(){
+ clearInterval(countdownTimer);
+ countdownTimer = null;
+}
+
+async function beginAudioPlayback(){
+ if(!isMusicActive) return;
+ musicBtn.innerText = "♫ شغالة في الخلفية · إيقاف";
+ try{
+  await bgSong.play();
+ }catch(err){
+  await startFallbackSynth();
+ }
+}
+
+function stopMusicCompletely(){
+ isMusicActive = false;
+ clearMusicTimers();
+ musicBtn.classList.remove("playing");
+ musicBtn.innerText = "♫ شغّلي يا أميرة";
+ bgSong.pause();
+ stopFallbackSynth();
+}
+
+musicBtn.onclick = function(){
+ if(!isMusicActive){
+  isMusicActive = true;
   musicBtn.classList.add("playing");
-  musicBtn.innerText = "♫ شغالة في الخلفية · إيقاف";
-  try{
-   await bgSong.play();
-  }catch(err){
-   await startFallbackSynth();
-  }
+  let remaining = DELAY_SECONDS;
+  musicBtn.innerText = `⏳ تبدأ بعد ${remaining} ث · إيقاف`;
+  clearMusicTimers();
+  countdownTimer = setInterval(() => {
+   if(!isMusicActive){
+    clearMusicTimers();
+    return;
+   }
+   remaining -= 1;
+   if(remaining > 0){
+    musicBtn.innerText = `⏳ تبدأ بعد ${remaining} ث · إيقاف`;
+   }else{
+    clearMusicTimers();
+    beginAudioPlayback();
+   }
+  }, 1000);
  }else{
-  isPlaying = false;
-  musicBtn.classList.remove("playing");
-  musicBtn.innerText = "♫ شغّلي يا أميرة";
-  bgSong.pause();
-  stopFallbackSynth();
+  stopMusicCompletely();
  }
 };
 
@@ -869,4 +900,3 @@ function floatingHearts(){
 
 </body>
 </html>
- 
