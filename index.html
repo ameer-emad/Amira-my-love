@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -23,7 +22,38 @@ button{font-family:inherit;cursor:pointer}
 }
 .ambient.one{background:#f4d7df;top:-100px;right:-100px}
 .ambient.two{background:#f5e6d8;bottom:-100px;left:-100px}
-main{position:relative}
+
+/* شاشة كلمة السر */
+.lock-screen{
+ position:fixed;inset:0;z-index:50;
+ display:grid;place-items:center;padding:20px;
+ background:linear-gradient(145deg,#fff8f3,#f9ecee);
+ transition:opacity .35s ease,visibility .35s ease;
+}
+.lock-screen.unlocked{
+ opacity:0;visibility:hidden;pointer-events:none;
+}
+.lock-box{
+ width:100%;max-width:380px;padding:34px 24px;
+ text-align:center;border-radius:26px;
+ background:#fffdfb;border:1px solid #ecd8dc;
+ box-shadow:0 18px 45px #875d671a;
+}
+.lock-box h2{font:700 28px 'Amiri';margin:8px 0;color:#653b4b}
+.lock-box p{font-size:13px;color:#94777d;margin:0 0 18px}
+.pass-input{
+ width:100%;padding:13px 16px;text-align:center;
+ font-size:18px;letter-spacing:4px;font-family:'Cairo',sans-serif;
+ border:1px solid #e6cbd0;border-radius:14px;
+ background:#fff8f5;color:#653b4b;outline:none;
+}
+.pass-input:focus{border-color:#c77d91}
+.pass-error{
+ min-height:22px;margin-top:8px;font-size:12px;color:#c24b6a;
+}
+
+main{position:relative;display:none}
+main.visible{display:block}
 .home{max-width:950px;margin:auto;padding:18px}
 header{
  display:flex;align-items:center;gap:12px;
@@ -39,7 +69,7 @@ header{
 .music{
  margin-right:auto;border:1px solid #efdde0;
  background:#fffaf8;color:#966b77;
- border-radius:30px;padding:10px;font-size:11px;
+ border-radius:30px;padding:10px 14px;font-size:11px;
 }
 .hero{
  text-align:center;padding:38px 10px 25px;
@@ -61,6 +91,7 @@ h1 span{color:#c77f91}
  background:linear-gradient(145deg,#e9b6c0,#ca8395);
  box-shadow:0 20px 50px #d99aa866;
  display:grid;place-items:center;color:white;font-size:55px;
+ overflow:hidden;
 }
 .heart-art span{transform:rotate(45deg)}
 .section{padding:30px 5%}
@@ -82,21 +113,30 @@ h1 span{color:#c77f91}
 .card h3{font:700 24px 'Amiri';margin:0}
 .card small{color:#b18d94}
 .memories{
- display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
+ display:grid;grid-template-columns:repeat(2,1fr);gap:14px;
 }
 .memory{
  border:1px solid #f0e1e0;border-radius:18px;
  overflow:hidden;background:#fffdfb;
 }
 .photo{
- height:140px;background:linear-gradient(135deg,#f5e4e4,#f8efea);
+ position:relative;
+ height:165px;background:linear-gradient(135deg,#f5e4e4,#f8efea);
  display:grid;place-items:center;
- color:#c28c98;font-size:36px;
+ color:#c28c98;font-size:34px;overflow:hidden;
 }
+.photo img{
+ width:100%;height:100%;object-fit:cover;display:block;
+}
+.photo .fallback{
+ position:absolute;inset:0;display:grid;place-items:center;
+ align-content:center;gap:4px;background:linear-gradient(135deg,#f5e4e4,#f8efea);
+}
+.photo img.loaded + .fallback{display:none}
 .photo small{font-size:10px}
 .info{padding:12px}
 .info h3{font:700 19px 'Amiri';margin:0}
-.info p{margin:3px 0;font-size:10px}
+.info p{margin:4px 0 0;font-size:11px;color:#8e7278;line-height:1.6}
 .surprise{
  text-align:center;margin:25px 2%;
  padding:35px 15px;border-radius:24px;
@@ -118,17 +158,17 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
 .modal{
  position:fixed;inset:0;background:#49323b88;
  backdrop-filter:blur(5px);display:none;
- place-items:center;padding:20px;z-index:5;
+ place-items:center;padding:20px;z-index:30;
 }
 .modal.show{display:grid}
 .modal-content{
- position:relative;width:100%;max-width:420px;
- padding:35px 25px;text-align:center;
+ position:relative;width:100%;max-width:460px;max-height:85vh;overflow-y:auto;
+ padding:35px 24px;text-align:center;
  background:#fffaf6;border:1px solid #efd8dc;
  border-radius:25px;animation:appear .3s ease;
 }
-.modal-content h2{font:700 29px 'Amiri'}
-.modal-content p{font-size:14px;line-height:2;color:#94777d}
+.modal-content h2{font:700 29px 'Amiri';margin:6px 0 12px;color:#653b4b}
+.modal-content p{font-size:14px;line-height:2;color:#7a5862;white-space:pre-line;margin:0}
 .close{
  position:absolute;top:8px;left:15px;
  border:0;background:none;color:#b68b94;font-size:27px;
@@ -151,7 +191,7 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
  h1{font-size:37px}
  .home{padding:14px}
  .section{padding:25px 2%}
- .photo{height:120px}
+ .photo{height:135px}
 }
 </style>
 </head>
@@ -161,7 +201,21 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
 <div class="ambient one"></div>
 <div class="ambient two"></div>
 
-<main class="home">
+<!-- شاشة الدخول بكلمة السر -->
+<div class="lock-screen" id="lockScreen">
+ <div class="lock-box">
+  <div style="font-size:34px;color:#c77f91">♡</div>
+  <h2>مكان أميرة الخاص</h2>
+  <p>اكتبي كلمة السر عشان تفتحي مساحتك</p>
+  <form id="unlockForm">
+   <input type="password" inputmode="numeric" class="pass-input" id="passInput" placeholder="••••••••" autocomplete="off" required>
+   <div class="pass-error" id="passError"></div>
+   <button type="submit" class="primary" style="width:100%">افتحي يا أميرة ♥</button>
+  </form>
+ </div>
+</div>
+
+<main class="home" id="mainContent">
 
 <header>
  <div class="logo">♡</div>
@@ -169,7 +223,7 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
   مكان أميرة
   <small>مساحتك الصغيرة</small>
  </div>
- <button class="music" id="musicBtn">♫ شغّلي الموسيقى</button>
+ <button class="music" id="musicBtn">♫ الدنيا أجمل وإنتِ ماليها</button>
 </header>
 
 <section class="hero">
@@ -207,39 +261,121 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
 <section class="section">
  <div class="eyebrow">02 / OUR LITTLE WORLD</div>
  <h2>حكاياتنا الحلوة ❤️</h2>
- <p>مساحة لذكرياتنا وصورنا اللي ليها حكاية</p>
+ <p>أول مقابلة • خطوبتنا • زعلنا • ستيفن وإيلا</p>
 
  <div class="memories">
 
+  <!-- أول مقابلة لينا: 1.jpg, 2.jpg, 3.jpg -->
   <div class="memory">
-   <div class="photo">♡<small>صورتنا هنا</small></div>
+   <div class="photo">
+    <img src="./1.jpg" alt="أول مقابلة لينا - 1" onload="this.classList.add('loaded')">
+    <div class="fallback">♡<small>1.jpg · أول مقابلة</small></div>
+   </div>
    <div class="info">
-    <h3>أول حكاية</h3>
-    <p>مكان لصورة وذكرى من أيامنا</p>
+    <h3>أول مقابلة لينا</h3>
+    <p>بداية الحكاية اللي غيرت كل حاجة — هنضيف التفاصيل هنا لما نظبطها.</p>
    </div>
   </div>
 
   <div class="memory">
-   <div class="photo">✿<small>صورتنا هنا</small></div>
+   <div class="photo">
+    <img src="./2.jpg" alt="أول مقابلة لينا - 2" onload="this.classList.add('loaded')">
+    <div class="fallback">✿<small>2.jpg · أول مقابلة</small></div>
+   </div>
    <div class="info">
-    <h3>يوم مميز</h3>
-    <p>تفصيلة صغيرة عمرها ما تتنسي</p>
+    <h3>أول مقابلة لينا (٢)</h3>
+    <p>تفصيلة من أول لقاء — مساحة جاهزة لكلامنا.</p>
    </div>
   </div>
 
   <div class="memory">
-   <div class="photo">♡<small>صورتنا هنا</small></div>
+   <div class="photo">
+    <img src="./3.jpg" alt="أول مقابلة لينا - 3" onload="this.classList.add('loaded')">
+    <div class="fallback">♡<small>3.jpg · أول مقابلة</small></div>
+   </div>
    <div class="info">
-    <h3>ضحكة من القلب</h3>
-    <p>لحظة تستاهل نرجعلها</p>
+    <h3>أول مقابلة لينا (٣)</h3>
+    <p>لحظة ما تتنسيش من البدايات — هنكمل كتابتها سوا.</p>
+   </div>
+  </div>
+
+  <!-- خطوبتنا: 4.jpg, 5.jpg, 6.jpg -->
+  <div class="memory">
+   <div class="photo">
+    <img src="./4.jpg" alt="خطوبتنا - 4" onload="this.classList.add('loaded')">
+    <div class="fallback">♥<small>4.jpg · خطوبتنا</small></div>
+   </div>
+   <div class="info">
+    <h3>خطوبتنا</h3>
+    <p>يوم ما بقينا لبعض رسمي — هنكتب ذكرياتنا فيه.</p>
    </div>
   </div>
 
   <div class="memory">
-   <div class="photo">♥<small>صورتنا هنا</small></div>
+   <div class="photo">
+    <img src="./5.jpg" alt="خطوبتنا - 5" onload="this.classList.add('loaded')">
+    <div class="fallback">✿<small>5.jpg · خطوبتنا</small></div>
+   </div>
    <div class="info">
-    <h3>أحلامنا</h3>
-    <p>كل اللي مستنيين نعيشه سوا</p>
+    <h3>خطوبتنا (٢)</h3>
+    <p>فرحتنا وضحكتنا في اليوم المميز ده.</p>
+   </div>
+  </div>
+
+  <div class="memory">
+   <div class="photo">
+    <img src="./6.jpg" alt="خطوبتنا - 6" onload="this.classList.add('loaded')">
+    <div class="fallback">♡<small>6.jpg · خطوبتنا</small></div>
+   </div>
+   <div class="info">
+    <h3>خطوبتنا (٣)</h3>
+    <p>خطوة جديدة في طريقنا سوا.</p>
+   </div>
+  </div>
+
+  <!-- زعلنا: 7.jpg, 8.jpg -->
+  <div class="memory">
+   <div class="photo">
+    <img src="./7.jpg" alt="زعلنا - 7" onload="this.classList.add('loaded')">
+    <div class="fallback">♡<small>7.jpg · زعلنا</small></div>
+   </div>
+   <div class="info">
+    <h3>زعلنا</h3>
+    <p>حتى الزعل بيننا بيقربنا ومش بيفرقنا أبداً.</p>
+   </div>
+  </div>
+
+  <div class="memory">
+   <div class="photo">
+    <img src="./8.jpg" alt="زعلنا - 8" onload="this.classList.add('loaded')">
+    <div class="fallback">♥<small>8.jpg · زعلنا</small></div>
+   </div>
+   <div class="info">
+    <h3>زعلنا ورضا بعض</h3>
+    <p>نرجع لبعض دايماً أحسن وأقوى من الأول.</p>
+   </div>
+  </div>
+
+  <!-- ستيفن وإيلا أولادنا المستقبليين: 9.jpg, 10.jpg -->
+  <div class="memory">
+   <div class="photo">
+    <img src="./9.jpg" alt="ستيفن وإيلا - 9" onload="this.classList.add('loaded')">
+    <div class="fallback">✿<small>9.jpg · ستيفن وإيلا</small></div>
+   </div>
+   <div class="info">
+    <h3>ستيفن وإيلا (١)</h3>
+    <p>أولادنا المستقبليين وجزء من بيتنا وأحلامنا سوا.</p>
+   </div>
+  </div>
+
+  <div class="memory">
+   <div class="photo">
+    <img src="./10.jpg" alt="ستيفن وإيلا - 10" onload="this.classList.add('loaded')">
+    <div class="fallback">♥<small>10.jpg · ستيفن وإيلا</small></div>
+   </div>
+   <div class="info">
+    <h3>ستيفن وإيلا (٢)</h3>
+    <p>الضحك والدلع وأحلام المستقبل اللي هتبقى حقيقة بإذن الله.</p>
    </div>
   </div>
 
@@ -247,11 +383,11 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
 </section>
 
 <section class="surprise">
- <div class="eyebrow">03 / A LITTLE SURPRISE</div>
+ <div class="eyebrow">03 / LITTLE MOMENTS</div>
  <h2>محتاجة جرعة حب؟</h2>
- <p>اضغطي على الزر وسيبي المفاجأة تيجي لوحدها</p>
- <button class="primary" onclick="surprise()">
-  فاجئيني يا دنيا ♡
+ <p>كل ضغطة هتفتحلك رسالة قصيرة من مواقفنا — نكمل نكتبها سوا بعدين</p>
+ <button class="primary" onclick="nextMomentMessage()">
+  رسالة موقف جديدة ♡
  </button>
 </section>
 
@@ -274,15 +410,46 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
 </div>
 
 <script>
+// كلمة السر للدخول
+const PASSCODE = "17102026";
+// رابط أغنية الدنيا أجمل وإنتِ ماليها على يوتيوب
+const SONG_URL = "http://www.youtube.com/watch?v=-wFWQcKMouk";
 
-// رسائل مؤقتة للتجربة - هنغيرها برسائلك الحقيقية لاحقاً
-const messages=[
- "إنتي تستاهلي يوم حلو وضحكة من قلبك ❤️",
- "افتكري دايماً إن فيه حد شايفك أجمل تفاصيل يومه.",
- "ابتسمي يا أميرة، ضحكتك بتحلي الدنيا.",
- "حتى وإحنا بعيد، فيه قلب دايماً قريب منك.",
- "إنتي أجمل اختيار اختاره قلبي."
+document.getElementById("unlockForm").addEventListener("submit", function(e){
+ e.preventDefault();
+ const val = document.getElementById("passInput").value.trim();
+ const err = document.getElementById("passError");
+ if(val === PASSCODE){
+  err.innerText = "";
+  document.getElementById("lockScreen").classList.add("unlocked");
+  document.getElementById("mainContent").classList.add("visible");
+  floatingHearts();
+ }else{
+  err.innerText = "كلمة السر مش مظبوطة يا أميرة، جربي تاني ❤️";
+ }
+});
+
+// الجواب الأساسي
+const mainLetterText = `يا بنوتي وروح قلبي ❤️ لو في يوم حسيتي إنك زهقانة أو الدنيا مش لطيفة معاكي أو حتى قاعدة لوحدك ومش عارفة تعملي ايه افتحي الرسالة دي واقريها كويس عشان دي حاجات عايزك تفضلي فاكرها دايما
+
+بصي احنا لبعض وسوا سوا كدا كدا مهما حصل ومهما الدنيا اتغيرت ومهما قابلتنا أيام مش سهلة احنا سند بعض وهنفضل نختار بعض كل يوم من جديد
+
+افتكري استيفن وايلا ❤️ دول مش مجرد اسمين بنقولهم وخلاص دول جزء من أحلامنا ومن البيت اللي هنبنيه سوا والضحك والدلع بتاع ام اوميمة🤣 وكل الحاجات اللي بنخطط ليها ونضحك عليها دلوقتي واللي هتبقى حقيقة بإذن ربنا في يوم من الأيام❤️
+
+انا بحبك موت يا أميرة ومش عايز من الدنيا دي غير أشوفك مبسوطة ومرتاحة وفرحانة ومطمنة ولو في يوم مزاجك مش حلو أو حاسة إنك مش قادرة تفرحي افتكري إنك مش لوحدك وإن في حد بيحبك أكتر من الكلام نفسه وبيتمنى يشيل عنك أي حاجة تضايقك🥹
+
+احنا لسه قدامنا حياة طويلة هنعيشها سوا وهنبني مستقبلنا بإيدينا وهنحقق أحلامنا واحدة واحدة وهفضل متمسك بيكي ومش هسمح لأي حاجة تهز اللي بنبنيه طول ما احنا بنحب بعض وواقفِين جنب بعض🫂
+
+بحبك يا بنوتي وبحب كل حلم فيه انتي وبحب حتى تفاصيلنا الصغيرة اللي محدش يفهمها غيرنا ولو قريتي الرسالة دي في يوم مش حلو افتكري إن أجمل أيامنا لسه جاية وإن أنا نفسي أكون سبب في أحلى ضحكة على وشك ❤️😘`;
+
+// رسائل قصيرة متتالية لمواقف بينكم (قابلة للتعديل لاحقاً)
+const momentMessages = [
+ "موقف 1 (أول مقابلة): هنا هنكتب موقف قصير من أول مقابلة لينا ❤️",
+ "موقف 2 (خطوبتنا): هنا هنكتب موقف قصير من يوم خطوبتنا ❤️",
+ "موقف 3 (زعلنا): حتى وقت الزعل مكاننا الطبيعي هو حضن بعض ❤️",
+ "موقف 4 (ستيفن وإيلا): أحلامنا الصغيرة اللي بنكبرها سوا كل يوم ❤️"
 ];
+let momentIndex = 0;
 
 function openModal(title,text){
  document.getElementById("modalTitle").innerText=title;
@@ -295,67 +462,22 @@ function closeModal(){
 }
 
 function showLetter(){
- openModal(
-  "جواب صغير ليكي ❤️",
-  "هنا هنكتب جوابك الحقيقي في المرحلة التانية، كلام من القلب مخصوص لأميرة."
- );
+ openModal("يا بنوتي وروح قلبي ❤️", mainLetterText);
 }
 
-function surprise(){
- const random=Math.floor(Math.random()*messages.length);
- openModal("مفاجأة صغيرة يا أميرة ❤️",messages[random]);
+function nextMomentMessage(){
+ const msg = momentMessages[momentIndex % momentMessages.length];
+ momentIndex++;
+ openModal("من مواقفنا الصغيرة ❤️", msg);
 }
 
 document.getElementById("modal").addEventListener("click",function(e){
  if(e.target===this)closeModal();
 });
 
-// موسيقى هادئة أصلية
-let audio=null,timer=null,playing=false,index=0;
-const notes=[261.63,329.63,392,329.63,293.66,349.23,440,349.23];
-
-function playNote(){
- if(!audio || audio.state!=="running")return;
-
- const now=audio.currentTime;
- const osc=audio.createOscillator();
- const gain=audio.createGain();
-
- osc.type="sine";
- osc.frequency.value=notes[index%notes.length];
-
- gain.gain.setValueAtTime(.0001,now);
- gain.gain.exponentialRampToValueAtTime(.035,now+.12);
- gain.gain.exponentialRampToValueAtTime(.0001,now+1.7);
-
- osc.connect(gain);
- gain.connect(audio.destination);
-
- osc.start(now);
- osc.stop(now+1.8);
- index++;
-}
-
-document.getElementById("musicBtn").onclick=async function(){
-
- if(!audio){
-  const Audio=window.AudioContext||window.webkitAudioContext;
-  if(!Audio)return;
-  audio=new Audio();
- }
-
- if(!playing){
-  await audio.resume();
-  playing=true;
-  playNote();
-  timer=setInterval(playNote,850);
-  this.innerText="♫ إيقاف الموسيقى";
- }else{
-  playing=false;
-  clearInterval(timer);
-  await audio.suspend();
-  this.innerText="♫ شغّلي الموسيقى";
- }
+// فتح أغنية الدنيا أجمل وإنتِ ماليها على يوتيوب
+document.getElementById("musicBtn").onclick=function(){
+ window.open(SONG_URL, "_blank", "noopener,noreferrer");
 };
 
 // قلوب متحركة
@@ -372,8 +494,6 @@ function floatingHearts(){
   },i*400);
  }
 }
-floatingHearts();
-
 </script>
 
 </body>
