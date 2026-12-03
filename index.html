@@ -148,19 +148,66 @@ h1 span{color:#c77f91}
 .info{padding:12px}
 .info h3{font:700 19px 'Amiri';margin:0}
 .info p{margin:4px 0 0;font-size:11px;color:#8e7278;line-height:1.6}
+
+/* قسم الدايرة العشوائية (جرعة حب) */
 .surprise{
  text-align:center;margin:25px 2%;
- padding:35px 15px;border-radius:24px;
+ padding:35px 18px;border-radius:24px;
  background:linear-gradient(135deg,#f7e8e8,#fff5ef);
  border:1px solid #efdadd;
 }
-.surprise h2{font:700 29px 'Amiri'}
+.surprise h2{font:700 29px 'Amiri';margin:6px 0;color:#653b4b}
+.wheel-stage{
+ position:relative;width:190px;height:190px;margin:22px auto 24px;
+ display:grid;place-items:center;
+}
+.wheel-pointer{
+ position:absolute;top:-10px;left:50%;transform:translateX(-50%);
+ width:0;height:0;
+ border-left:10px solid transparent;
+ border-right:10px solid transparent;
+ border-top:18px solid #b9697f;
+ z-index:4;filter:drop-shadow(0 3px 6px #875d6733);
+}
+.love-wheel{
+ width:100%;height:100%;border-radius:50%;
+ background:conic-gradient(
+  #f4d5de 0deg 45deg,
+  #fce9dc 45deg 90deg,
+  #e8bcc9 90deg 135deg,
+  #f8dfd6 135deg 180deg,
+  #f4d5de 180deg 225deg,
+  #fce9dc 225deg 270deg,
+  #e8bcc9 270deg 315deg,
+  #f8dfd6 315deg 360deg
+ );
+ border:4px solid #fffdfb;
+ box-shadow:0 14px 35px #875d6722,inset 0 0 0 2px #ebd0d6;
+ display:grid;place-items:center;
+ transition:transform 2.6s cubic-bezier(.18,.86,.24,1);
+}
+.love-wheel::before{
+ content:"";position:absolute;inset:18px;border-radius:50%;
+ border:1px dashed #c8879988;pointer-events:none;
+}
+.wheel-hub{
+ width:74px;height:74px;border-radius:50%;
+ background:#fffdfb;border:2px solid #e4c2ca;
+ box-shadow:0 6px 18px #875d671a;
+ display:grid;place-items:center;align-content:center;
+ color:#653b4b;font-family:'Amiri',serif;font-weight:700;font-size:17px;
+ line-height:1.25;
+}
+.wheel-hub small{
+ font-family:'Cairo',sans-serif;font-size:10px;font-weight:600;color:#b47c8c;
+}
 .primary{
  border:0;border-radius:14px;
  background:linear-gradient(135deg,#d99aa8,#c77d91);
  color:white;padding:14px 25px;
  font-weight:bold;box-shadow:0 9px 22px #d69aaa55;
 }
+.primary:disabled{opacity:.7;cursor:wait}
 footer{
  text-align:center;border-top:1px solid #efdfdf;
  padding:30px 10px;color:#b89ba0;
@@ -179,7 +226,7 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
  border-radius:25px;animation:appear .3s ease;
 }
 .modal-content.photo-modal{
- max-width:700px;padding:26px;text-align:right;
+ max-width:720px;padding:26px;text-align:right;
 }
 .photo-modal-grid{
  display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:center;
@@ -196,11 +243,27 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
 .photo-modal-caption{
  padding:6px 4px;
 }
+.photo-counter{
+ display:inline-block;padding:3px 10px;border-radius:20px;
+ background:#f7e6ea;color:#9d6474;font-size:11px;font-weight:600;
+}
 .photo-modal-caption h2{
- font:700 27px 'Amiri';margin:4px 0 10px;color:#653b4b;
+ font:700 27px 'Amiri';margin:6px 0 10px;color:#653b4b;
 }
 .photo-modal-caption p{
  font-size:14px;line-height:1.9;color:#7a5862;white-space:pre-line;margin:0;
+}
+.photo-nav{
+ display:flex;gap:10px;margin-top:18px;justify-content:space-between;
+}
+.nav-btn{
+ flex:1;padding:10px 14px;border-radius:12px;
+ border:1px solid #e6cbd1;background:#fffdfb;
+ color:#754b59;font-size:12px;font-weight:600;
+ transition:background .2s ease,border-color .2s ease;
+}
+.nav-btn:hover{
+ background:#f8eaee;border-color:#d5aeb7;
 }
 .modal-content h2{font:700 29px 'Amiri';margin:6px 0 12px;color:#653b4b}
 .modal-content p{font-size:14px;line-height:2;color:#7a5862;white-space:pre-line;margin:0}
@@ -307,133 +370,28 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
 <section class="section">
  <div class="eyebrow">02 / OUR LITTLE WORLD</div>
  <h2>حكاياتنا الحلوة ❤️</h2>
- <p>أول مقابلة • خطوبتنا • زعلنا • ستيفن وإيلا — اضغطي على أي صورة لفتحها مع رسالتها</p>
+ <p>مقابلتنا الأولى • مقابلتنا التانية • مقابلتنا الثالثة • خطوبتنا • زعلنا • ستيفن وإيلا</p>
 
- <div class="memories">
-
-  <!-- أول مقابلة لينا: 1.jpg, 2.jpg, 3.jpg -->
-  <div class="memory" onclick="openMemoryModal('./1.jpg', 'أول مقابلة لينا', 'اللحظة الأولى اللي خطفتي فيها قلبي وحسيت إن فيه حاجة مختلفة بدأت من هنا.', '♡')">
-   <div class="photo">
-    <img src="./1.jpg" alt="أول مقابلة لينا - 1" onload="this.classList.add('loaded')">
-    <div class="fallback">♡<small>1.jpg · أول مقابلة</small></div>
-   </div>
-   <div class="info">
-    <h3>أول مقابلة لينا</h3>
-    <p>اللحظة الأولى اللي خطفتي فيها قلبي وحسيت إن فيه حاجة مختلفة بدأت من هنا.</p>
-   </div>
-  </div>
-
-  <div class="memory" onclick="openMemoryModal('./2.jpg', 'أول مقابلة لينا (٢)', 'أول كلام وضحكة بتلقائية خلت الوقت يجري من غير ما نحس.', '✿')">
-   <div class="photo">
-    <img src="./2.jpg" alt="أول مقابلة لينا - 2" onload="this.classList.add('loaded')">
-    <div class="fallback">✿<small>2.jpg · أول مقابلة</small></div>
-   </div>
-   <div class="info">
-    <h3>أول مقابلة لينا (٢)</h3>
-    <p>أول كلام وضحكة بتلقائية خلت الوقت يجري من غير ما نحس.</p>
-   </div>
-  </div>
-
-  <div class="memory" onclick="openMemoryModal('./3.jpg', 'أول مقابلة لينا (٣)', 'اليوم اللي بقى بداية لكل حكاية حلوة جاية في طريقنا.', '♡')">
-   <div class="photo">
-    <img src="./3.jpg" alt="أول مقابلة لينا - 3" onload="this.classList.add('loaded')">
-    <div class="fallback">♡<small>3.jpg · أول مقابلة</small></div>
-   </div>
-   <div class="info">
-    <h3>أول مقابلة لينا (٣)</h3>
-    <p>اليوم اللي بقى بداية لكل حكاية حلوة جاية في طريقنا.</p>
-   </div>
-  </div>
-
-  <!-- خطوبتنا: 4.jpg, 5.jpg, 6.jpg -->
-  <div class="memory" onclick="openMemoryModal('./4.jpg', 'خطوبتنا', 'اليوم اللي بقيتي فيه ليا رسمياً قدام الدنيا كلها وقلبي مطمن.', '♥')">
-   <div class="photo">
-    <img src="./4.jpg" alt="خطوبتنا - 4" onload="this.classList.add('loaded')">
-    <div class="fallback">♥<small>4.jpg · خطوبتنا</small></div>
-   </div>
-   <div class="info">
-    <h3>خطوبتنا</h3>
-    <p>اليوم اللي بقيتي فيه ليا رسمياً قدام الدنيا كلها وقلبي مطمن.</p>
-   </div>
-  </div>
-
-  <div class="memory" onclick="openMemoryModal('./5.jpg', 'خطوبتنا (٢)', 'فرحتنا وضحكتنا اللي كانت باينة في كل تفصيلة في اليوم ده.', '✿')">
-   <div class="photo">
-    <img src="./5.jpg" alt="خطوبتنا - 5" onload="this.classList.add('loaded')">
-    <div class="fallback">✿<small>5.jpg · خطوبتنا</small></div>
-   </div>
-   <div class="info">
-    <h3>خطوبتنا (٢)</h3>
-    <p>فرحتنا وضحكتنا اللي كانت باينة في كل تفصيلة في اليوم ده.</p>
-   </div>
-  </div>
-
-  <div class="memory" onclick="openMemoryModal('./6.jpg', 'خطوبتنا (٣)', 'أول خطوة حقيقية في طريق بيتنا وأحلامنا سوا.', '♡')">
-   <div class="photo">
-    <img src="./6.jpg" alt="خطوبتنا - 6" onload="this.classList.add('loaded')">
-    <div class="fallback">♡<small>6.jpg · خطوبتنا</small></div>
-   </div>
-   <div class="info">
-    <h3>خطوبتنا (٣)</h3>
-    <p>أول خطوة حقيقية في طريق بيتنا وأحلامنا سوا.</p>
-   </div>
-  </div>
-
-  <!-- زعلنا: 7.jpg, 8.jpg -->
-  <div class="memory" onclick="openMemoryModal('./7.jpg', 'زعلنا', 'حتى لما بنزعل من بعض، بيفضل الحب أكبر من أي خصام أو سوء تفاهم.', '♡')">
-   <div class="photo">
-    <img src="./7.jpg" alt="زعلنا - 7" onload="this.classList.add('loaded')">
-    <div class="fallback">♡<small>7.jpg · زعلنا</small></div>
-   </div>
-   <div class="info">
-    <h3>زعلنا</h3>
-    <p>حتى لما بنزعل من بعض، بيفضل الحب أكبر من أي خصام أو سوء تفاهم.</p>
-   </div>
-  </div>
-
-  <div class="memory" onclick="openMemoryModal('./8.jpg', 'زعلنا ورضا بعض', 'أحلى حاجة بعد الزعل إننا بنرجع لبعض أقرب وأحن من الأول.', '♥')">
-   <div class="photo">
-    <img src="./8.jpg" alt="زعلنا - 8" onload="this.classList.add('loaded')">
-    <div class="fallback">♥<small>8.jpg · زعلنا</small></div>
-   </div>
-   <div class="info">
-    <h3>زعلنا ورضا بعض</h3>
-    <p>أحلى حاجة بعد الزعل إننا بنرجع لبعض أقرب وأحن من الأول.</p>
-   </div>
-  </div>
-
-  <!-- ستيفن وإيلا أولادنا المستقبليين: 9.jpg, 10.jpg -->
-  <div class="memory" onclick="openMemoryModal('./9.jpg', 'ستيفن وإيلا (١)', 'أحلامنا اللي بنرسمها من دلوقتي لبيت مليان ضحك وأمان.', '✿')">
-   <div class="photo">
-    <img src="./9.jpg" alt="ستيفن وإيلا - 9" onload="this.classList.add('loaded')">
-    <div class="fallback">✿<small>9.jpg · ستيفن وإيلا</small></div>
-   </div>
-   <div class="info">
-    <h3>ستيفن وإيلا (١)</h3>
-    <p>أحلامنا اللي بنرسمها من دلوقتي لبيت مليان ضحك وأمان.</p>
-   </div>
-  </div>
-
-  <div class="memory" onclick="openMemoryModal('./10.jpg', 'ستيفن وإيلا (٢)', 'تفاصيل مستقبلنا ودلع أم أوميمة اللي مستنيين نعيشه سوا بإذن الله.', '♥')">
-   <div class="photo">
-    <img src="./10.jpg" alt="ستيفن وإيلا - 10" onload="this.classList.add('loaded')">
-    <div class="fallback">♥<small>10.jpg · ستيفن وإيلا</small></div>
-   </div>
-   <div class="info">
-    <h3>ستيفن وإيلا (٢)</h3>
-    <p>تفاصيل مستقبلنا ودلع أم أوميمة اللي مستنيين نعيشه سوا بإذن الله.</p>
-   </div>
-  </div>
-
- </div>
+ <div class="memories" id="memoriesGrid"></div>
 </section>
 
 <section class="surprise">
- <div class="eyebrow">03 / LITTLE MOMENTS</div>
+ <div class="eyebrow">03 / SPIN FOR LOVE</div>
  <h2>محتاجة جرعة حب؟</h2>
- <p>كل ضغطة هتفتحلك رسالة قصيرة من مواقفنا — نكمل نكتبها سوا بعدين</p>
- <button class="primary" onclick="nextMomentMessage()">
-  رسالة موقف جديدة ♡
+ <p>لفي الدايرة وشوفي حظك هيطلعلك أنهي رسالة من مواقفنا وكلامنا ❤️</p>
+
+ <div class="wheel-stage">
+  <div class="wheel-pointer"></div>
+  <div class="love-wheel" id="loveWheel">
+   <div class="wheel-hub">
+    <span>♡</span>
+    <small>حظ أميرة</small>
+   </div>
+  </div>
+ </div>
+
+ <button class="primary" id="spinBtn" onclick="spinLoveWheel()">
+  لفي الدايرة يا أميرة ♡
  </button>
 </section>
 
@@ -448,7 +406,7 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
 <!-- نافذة عرض الرسائل والمواقف -->
 <div class="modal" id="modal">
  <div class="modal-content" id="modalBox">
-  <button class="close" onclick="closeModal()">×</button>
+  <button class="close" onclick="closeModal(false)">×</button>
   <div id="standardModalBody">
    <div style="font-size:30px;color:#d69aa7">✿</div>
    <h2 id="modalTitle">رسالة ليكي</h2>
@@ -462,10 +420,13 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
      <div id="photoModalIcon" style="font-size:44px;color:#c28c98">♡</div>
     </div>
     <div class="photo-modal-caption">
-     <div style="font-size:20px;color:#d69aa7">✿</div>
+     <span class="photo-counter" id="photoCounter">1 / 10</span>
      <h2 id="photoModalTitle"></h2>
      <p id="photoModalText"></p>
-     <div style="font-size:20px;color:#d69aa7;margin-top:12px">♡</div>
+     <div class="photo-nav">
+      <button type="button" class="nav-btn" id="prevPhotoBtn" onclick="stepMemory(-1)">→ السابقة</button>
+      <button type="button" class="nav-btn" id="nextPhotoBtn" onclick="stepMemory(1)">التالية ←</button>
+     </div>
     </div>
    </div>
   </div>
@@ -490,6 +451,99 @@ document.getElementById("unlockForm").addEventListener("submit", function(e){
  }
 });
 
+// بيانات الصور والذكريات (1.jpg إلى 10.jpg)
+const memoriesData = [
+ {
+  src: "./1.jpg",
+  title: "مقابلتنا الأولى",
+  text: "اللحظة الأولى اللي خطفتي فيها قلبي وحسيت إن فيه حكاية دافية وجميلة بدأت من هنا.",
+  icon: "♡",
+  tag: "1.jpg · مقابلتنا الأولى"
+ },
+ {
+  src: "./2.jpg",
+  title: "مقابلتنا التانية",
+  text: "أول كلام وضحكة بتلقائية خلت الوقت يجري من غير ما نحس وكأننا نعرف بعض من زمان.",
+  icon: "✿",
+  tag: "2.jpg · مقابلتنا التانية"
+ },
+ {
+  src: "./3.jpg",
+  title: "مقابلتنا الثالثة",
+  text: "اليوم اللي بقى بداية لكل فرحة وحلم حلو، ومن بعدها عرفت إن مكاني الحقيقي جنبك.",
+  icon: "♡",
+  tag: "3.jpg · مقابلتنا الثالثة"
+ },
+ {
+  src: "./4.jpg",
+  title: "خطوبتنا (١)",
+  text: "اليوم اللي بقيتي فيه ليا رسمياً قدام الدنيا كلها وقلبي حس بأمان ما حصلش قبله.",
+  icon: "♥",
+  tag: "4.jpg · خطوبتنا"
+ },
+ {
+  src: "./5.jpg",
+  title: "خطوبتنا (٢)",
+  text: "من أول يوم والقلب عارف.. بصي احنا لبعض والنهاردة خطوة جديدة عشان نكمّل سوا سوا.",
+  icon: "✿",
+  tag: "5.jpg · خطوبتنا"
+ },
+ {
+  src: "./6.jpg",
+  title: "خطوبتنا (٣)",
+  text: "فرحتنا وضحكتنا اللي كانت منورة اليوم كله، وبداية طريقنا سوا خطوة بخطوة.",
+  icon: "♡",
+  tag: "6.jpg · خطوبتنا"
+ },
+ {
+  src: "./7.jpg",
+  title: "زعلنا (١)",
+  text: "حتى لما بنزعل من بعض، بيفضل الحب أكبر من أي زعل وبيفكرنا إننا لبعض مهما حصل.",
+  icon: "♡",
+  tag: "7.jpg · زعلنا"
+ },
+ {
+  src: "./8.jpg",
+  title: "زعلنا ورضا بعض (٢)",
+  text: "أحلى حاجة بعد أي زعل إننا بنرجع لبعض أقرب وأحن وأفهم لبعض أكتر من الأول.",
+  icon: "♥",
+  tag: "8.jpg · زعلنا"
+ },
+ {
+  src: "./9.jpg",
+  title: "ستيفن وإيلا (١)",
+  text: "ستيفن وإيلا أحلامنا اللي بنرسمها من دلوقتي لبيت مليان ضحك وأمان وحب.",
+  icon: "✿",
+  tag: "9.jpg · ستيفن وإيلا"
+ },
+ {
+  src: "./10.jpg",
+  title: "ستيفن وإيلا (٢)",
+  text: "أجمل تخيلات المستقبل ودلع أم أوميمة والضحك اللي هيملأ بيتنا سوا بإذن ربنا.",
+  icon: "♥",
+  tag: "10.jpg · ستيفن وإيلا"
+ }
+];
+
+const memoriesGrid = document.getElementById("memoriesGrid");
+let activeMemoryIndex = 0;
+
+function renderMemories(){
+ memoriesGrid.innerHTML = memoriesData.map((item, idx) => `
+  <div class="memory" onclick="openMemoryByIndex(${idx})">
+   <div class="photo">
+    <img src="${item.src}" alt="${item.title}" onload="this.classList.add('loaded')">
+    <div class="fallback">${item.icon}<small>${item.tag}</small></div>
+   </div>
+   <div class="info">
+    <h3>${item.title}</h3>
+    <p>${item.text}</p>
+   </div>
+  </div>
+ `).join("");
+}
+renderMemories();
+
 // الجواب الأساسي
 const mainLetterText = `يا بنوتي وروح قلبي ❤️ لو في يوم حسيتي إنك زهقانة أو الدنيا مش لطيفة معاكي أو حتى قاعدة لوحدك ومش عارفة تعملي ايه افتحي الرسالة دي واقريها كويس عشان دي حاجات عايزك تفضلي فاكرها دايما
 
@@ -503,19 +557,31 @@ const mainLetterText = `يا بنوتي وروح قلبي ❤️ لو في يو�
 
 بحبك يا بنوتي وبحب كل حلم فيه انتي وبحب حتى تفاصيلنا الصغيرة اللي محدش يفهمها غيرنا ولو قريتي الرسالة دي في يوم مش حلو افتكري إن أجمل أيامنا لسه جاية وإن أنا نفسي أكون سبب في أحلى ضحكة على وشك ❤️😘`;
 
-// رسائل قصيرة متتالية لمواقف بينكم
+// رسائل قصيرة متنوعة من مواقفكم وكلامكم
 const momentMessages = [
- "موقف 1 (أول مقابلة): فاكرين أول مرة اتقابلنا فيها؟ من اللحظة دي وأنا عارف إنك مش مجرد صدفة عادية ❤️",
- "موقف 2 (خطوبتنا): يوم الخطوبة كان بالنسبة لي إحساس إن أجمل حلم بدأ يتحقق خطوة بخطوة ❤️",
- "موقف 3 (زعلنا): حتى وقت الزعل والعتاب، مفيش حاجة بتغير مكانتك في قلبي ولا إننا لبعض مهما حصل ❤️",
- "موقف 4 (ستيفن وإيلا): تخيل شكل بيتنا وإحنا بنضحك مع ستيفن وإيلا... كلها أيام حلوة جاية بإذن ربنا ❤️"
+ "مقابلتنا الأولى: من أول لحظة شفتك فيها والقلب عرف إنك البداية الصح لكل حاجة حلوة في حياتي ❤️",
+ "مقابلتنا التانية: ضحكتك وكلامك خلوا الوقت يعدي هوا ومن يومها وأنا حاسس إنك بيتي وأماني ❤️",
+ "مقابلتنا الثالثة: يوم ما حسيت إن قربك راحة وطمأنينة وإن كل خطوة جاية أحلى معاكي ❤️",
+ "خطوبتنا: من أول يوم والقلب عارف.. بصي احنا لبعض والنهاردة خطوة جديدة عشان نكمّل سوا سوا ❤️",
+ "زعلنا: حتى لما بنزعل أو نعاتب بعض، بيفضل حبنا هو الأساس ومفيش زعل يقدر يبعدنا عن بعض ❤️",
+ "زعلنا: أحلى حاجة بعد أي زعل إننا بنرجع لبعض بقلب أهدى وحب أكبر وأقوى من الأول ❤️",
+ "ستيفن وإيلا: تخيل شكل بيتنا والضحك والدلع بتاع أم أوميمة مع ستيفن وإيلا... أيام حلوة جاية بإذن ربنا ❤️",
+ "ستيفن وإيلا: كل حلم بنضحك عليه النهاردة هو خطوة في بيتنا اللي هنبنيه سوا بإيدينا وبحبنا ❤️"
 ];
-let momentIndex = 0;
 
 const modalEl = document.getElementById("modal");
 const modalBoxEl = document.getElementById("modalBox");
 const standardModalBody = document.getElementById("standardModalBody");
 const photoModalBody = document.getElementById("photoModalBody");
+let closingFromPopstate = false;
+
+function pushModalHistoryState(){
+ try{
+  if(!history.state || !history.state.amiraModal){
+   history.pushState({ amiraModal: true }, "", window.location.href);
+  }
+ }catch(e){}
+}
 
 function openModal(title,text){
  modalBoxEl.classList.remove("photo-modal");
@@ -524,48 +590,112 @@ function openModal(title,text){
  document.getElementById("modalTitle").innerText = title;
  document.getElementById("modalText").innerText = text;
  modalEl.classList.add("show");
+ pushModalHistoryState();
 }
 
-function openMemoryModal(imgSrc, title, text, icon){
- modalBoxEl.classList.add("photo-modal");
- standardModalBody.style.display = "none";
- photoModalBody.style.display = "block";
+function renderMemoryModal(index){
+ const item = memoriesData[index];
+ if(!item) return;
+ activeMemoryIndex = index;
 
  const imgEl = document.getElementById("photoModalImg");
  const iconEl = document.getElementById("photoModalIcon");
- iconEl.innerText = icon || "♡";
+ iconEl.innerText = item.icon || "♡";
  imgEl.style.display = "none";
- imgEl.alt = title;
- imgEl.src = imgSrc;
+ imgEl.alt = item.title;
+ imgEl.src = item.src;
  if(imgEl.complete && imgEl.naturalWidth > 0){
   imgEl.style.display = "block";
  }
 
- document.getElementById("photoModalTitle").innerText = title;
- document.getElementById("photoModalText").innerText = text;
- modalEl.classList.add("show");
+ document.getElementById("photoCounter").innerText = `${index + 1} / ${memoriesData.length}`;
+ document.getElementById("photoModalTitle").innerText = item.title;
+ document.getElementById("photoModalText").innerText = item.text;
 }
 
-function closeModal(){
- modalEl.classList.remove("show");
+function openMemoryByIndex(index){
+ modalBoxEl.classList.add("photo-modal");
+ standardModalBody.style.display = "none";
+ photoModalBody.style.display = "block";
+ renderMemoryModal(index);
+ modalEl.classList.add("show");
+ pushModalHistoryState();
 }
+
+function stepMemory(delta){
+ const total = memoriesData.length;
+ const nextIdx = (activeMemoryIndex + delta + total) % total;
+ renderMemoryModal(nextIdx);
+}
+
+function closeModal(fromPopstate){
+ if(!modalEl.classList.contains("show")) return;
+ modalEl.classList.remove("show");
+ if(!fromPopstate && history.state && history.state.amiraModal){
+  closingFromPopstate = true;
+  history.back();
+ }
+}
+
+window.addEventListener("popstate", function(){
+ if(closingFromPopstate){
+  closingFromPopstate = false;
+  return;
+ }
+ if(modalEl.classList.contains("show")){
+  modalEl.classList.remove("show");
+ }
+});
 
 function showLetter(){
  openModal("يا بنوتي وروح قلبي ❤️", mainLetterText);
 }
 
-function nextMomentMessage(){
- const msg = momentMessages[momentIndex % momentMessages.length];
- momentIndex++;
- openModal("من مواقفنا الصغيرة ❤️", msg);
+// لف الدايرة عشوائياً واختيار رسالة عشوائية
+const loveWheel = document.getElementById("loveWheel");
+const spinBtn = document.getElementById("spinBtn");
+let currentWheelDeg = 0;
+let isSpinning = false;
+let lastMsgIndex = -1;
+
+function spinLoveWheel(){
+ if(isSpinning) return;
+ isSpinning = true;
+ spinBtn.disabled = true;
+
+ let randomIdx = Math.floor(Math.random() * momentMessages.length);
+ if(randomIdx === lastMsgIndex && momentMessages.length > 1){
+  randomIdx = (randomIdx + 1) % momentMessages.length;
+ }
+ lastMsgIndex = randomIdx;
+
+ const sliceAngle = 360 / momentMessages.length;
+ const extraSpins = 4 + Math.floor(Math.random() * 3);
+ const targetSliceCenter = randomIdx * sliceAngle + sliceAngle / 2;
+ const normalizedCurrent = ((currentWheelDeg % 360) + 360) % 360;
+ const delta = ((360 - targetSliceCenter - normalizedCurrent) % 360 + 360) % 360;
+ currentWheelDeg += extraSpins * 360 + delta;
+
+ loveWheel.style.transform = `rotate(${currentWheelDeg}deg)`;
+
+ setTimeout(() => {
+  isSpinning = false;
+  spinBtn.disabled = false;
+  openModal("حظ أميرة الحلو ❤️", momentMessages[randomIdx]);
+ }, 2650);
 }
 
 modalEl.addEventListener("click",function(e){
- if(e.target===this)closeModal();
+ if(e.target===this)closeModal(false);
 });
 
 document.addEventListener("keydown",function(e){
- if(e.key==="Escape" && modalEl.classList.contains("show")) closeModal();
+ if(!modalEl.classList.contains("show")) return;
+ if(e.key==="Escape") closeModal(false);
+ if(modalBoxEl.classList.contains("photo-modal")){
+  if(e.key==="ArrowLeft") stepMemory(1);
+  if(e.key==="ArrowRight") stepMemory(-1);
+ }
 });
 
 // تشغيل ملف song.mp3 في الخلفية داخل الصفحة (مع نغمة بديلة لو حصلت مشكلة تحميل)
