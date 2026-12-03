@@ -70,6 +70,10 @@ header{
  margin-right:auto;border:1px solid #efdde0;
  background:#fffaf8;color:#966b77;
  border-radius:30px;padding:10px 14px;font-size:11px;
+ transition:background .25s ease,color .25s ease;
+}
+.music.playing{
+ background:#f6e2e7;color:#653b4b;border-color:#dfb8c2;
 }
 .hero{
  text-align:center;padding:38px 10px 25px;
@@ -198,6 +202,9 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
 
 <body>
 
+<!-- مشغل الأغنية في الخلفية داخل الصفحة -->
+<audio id="bgSong" src="./song.mp3" loop preload="auto"></audio>
+
 <div class="ambient one"></div>
 <div class="ambient two"></div>
 
@@ -223,7 +230,7 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
   مكان أميرة
   <small>مساحتك الصغيرة</small>
  </div>
- <button class="music" id="musicBtn">♫ الدنيا أجمل وإنتِ ماليها</button>
+ <button class="music" id="musicBtn">♫ شغّلي يا أميرة</button>
 </header>
 
 <section class="hero">
@@ -273,7 +280,7 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
    </div>
    <div class="info">
     <h3>أول مقابلة لينا</h3>
-    <p>بداية الحكاية اللي غيرت كل حاجة — هنضيف التفاصيل هنا لما نظبطها.</p>
+    <p>اللحظة الأولى اللي خطفتي فيها قلبي وحسيت إن فيه حاجة مختلفة بدأت من هنا.</p>
    </div>
   </div>
 
@@ -284,7 +291,7 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
    </div>
    <div class="info">
     <h3>أول مقابلة لينا (٢)</h3>
-    <p>تفصيلة من أول لقاء — مساحة جاهزة لكلامنا.</p>
+    <p>أول كلام وضحكة بتلقائية خلت الوقت يجري من غير ما نحس.</p>
    </div>
   </div>
 
@@ -295,7 +302,7 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
    </div>
    <div class="info">
     <h3>أول مقابلة لينا (٣)</h3>
-    <p>لحظة ما تتنسيش من البدايات — هنكمل كتابتها سوا.</p>
+    <p>اليوم اللي بقى بداية لكل حكاية حلوة جاية في طريقنا.</p>
    </div>
   </div>
 
@@ -307,7 +314,7 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
    </div>
    <div class="info">
     <h3>خطوبتنا</h3>
-    <p>يوم ما بقينا لبعض رسمي — هنكتب ذكرياتنا فيه.</p>
+    <p>اليوم اللي بقيتي فيه ليا رسمياً قدام الدنيا كلها وقلبي مطمن.</p>
    </div>
   </div>
 
@@ -318,7 +325,7 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
    </div>
    <div class="info">
     <h3>خطوبتنا (٢)</h3>
-    <p>فرحتنا وضحكتنا في اليوم المميز ده.</p>
+    <p>فرحتنا وضحكتنا اللي كانت باينة في كل تفصيلة في اليوم ده.</p>
    </div>
   </div>
 
@@ -329,7 +336,7 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
    </div>
    <div class="info">
     <h3>خطوبتنا (٣)</h3>
-    <p>خطوة جديدة في طريقنا سوا.</p>
+    <p>أول خطوة حقيقية في طريق بيتنا وأحلامنا سوا.</p>
    </div>
   </div>
 
@@ -341,7 +348,7 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
    </div>
    <div class="info">
     <h3>زعلنا</h3>
-    <p>حتى الزعل بيننا بيقربنا ومش بيفرقنا أبداً.</p>
+    <p>حتى لما بنزعل من بعض، بيفضل الحب أكبر من أي خصام أو سوء تفاهم.</p>
    </div>
   </div>
 
@@ -352,7 +359,7 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
    </div>
    <div class="info">
     <h3>زعلنا ورضا بعض</h3>
-    <p>نرجع لبعض دايماً أحسن وأقوى من الأول.</p>
+    <p>أحلى حاجة بعد الزعل إننا بنرجع لبعض أقرب وأحن من الأول.</p>
    </div>
   </div>
 
@@ -364,7 +371,7 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
    </div>
    <div class="info">
     <h3>ستيفن وإيلا (١)</h3>
-    <p>أولادنا المستقبليين وجزء من بيتنا وأحلامنا سوا.</p>
+    <p>أحلامنا اللي بنرسمها من دلوقتي لبيت مليان ضحك وأمان.</p>
    </div>
   </div>
 
@@ -375,7 +382,7 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
    </div>
    <div class="info">
     <h3>ستيفن وإيلا (٢)</h3>
-    <p>الضحك والدلع وأحلام المستقبل اللي هتبقى حقيقة بإذن الله.</p>
+    <p>تفاصيل مستقبلنا ودلع أم أوميمة اللي مستنيين نعيشه سوا بإذن الله.</p>
    </div>
   </div>
 
@@ -412,8 +419,6 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
 <script>
 // كلمة السر للدخول
 const PASSCODE = "17102026";
-// رابط أغنية الدنيا أجمل وإنتِ ماليها على يوتيوب
-const SONG_URL = "http://www.youtube.com/watch?v=-wFWQcKMouk";
 
 document.getElementById("unlockForm").addEventListener("submit", function(e){
  e.preventDefault();
@@ -442,12 +447,12 @@ const mainLetterText = `يا بنوتي وروح قلبي ❤️ لو في يو�
 
 بحبك يا بنوتي وبحب كل حلم فيه انتي وبحب حتى تفاصيلنا الصغيرة اللي محدش يفهمها غيرنا ولو قريتي الرسالة دي في يوم مش حلو افتكري إن أجمل أيامنا لسه جاية وإن أنا نفسي أكون سبب في أحلى ضحكة على وشك ❤️😘`;
 
-// رسائل قصيرة متتالية لمواقف بينكم (قابلة للتعديل لاحقاً)
+// رسائل قصيرة متتالية لمواقف بينكم
 const momentMessages = [
- "موقف 1 (أول مقابلة): هنا هنكتب موقف قصير من أول مقابلة لينا ❤️",
- "موقف 2 (خطوبتنا): هنا هنكتب موقف قصير من يوم خطوبتنا ❤️",
- "موقف 3 (زعلنا): حتى وقت الزعل مكاننا الطبيعي هو حضن بعض ❤️",
- "موقف 4 (ستيفن وإيلا): أحلامنا الصغيرة اللي بنكبرها سوا كل يوم ❤️"
+ "موقف 1 (أول مقابلة): فاكرين أول مرة اتقابلنا فيها؟ من اللحظة دي وأنا عارف إنك مش مجرد صدفة عادية ❤️",
+ "موقف 2 (خطوبتنا): يوم الخطوبة كان بالنسبة لي إحساس إن أجمل حلم بدأ يتحقق خطوة بخطوة ❤️",
+ "موقف 3 (زعلنا): حتى وقت الزعل والعتاب، مفيش حاجة بتغير مكانتك في قلبي ولا إننا لبعض مهما حصل ❤️",
+ "موقف 4 (ستيفن وإيلا): تخيل شكل بيتنا وإحنا بنضحك مع ستيفن وإيلا... كلها أيام حلوة جاية بإذن ربنا ❤️"
 ];
 let momentIndex = 0;
 
@@ -475,9 +480,62 @@ document.getElementById("modal").addEventListener("click",function(e){
  if(e.target===this)closeModal();
 });
 
-// فتح أغنية الدنيا أجمل وإنتِ ماليها على يوتيوب
-document.getElementById("musicBtn").onclick=function(){
- window.open(SONG_URL, "_blank", "noopener,noreferrer");
+// تشغيل الأغنية في الخلفية داخل الصفحة (مع نغمة بديلة لو ملف song.mp3 غير موجود بعد)
+const bgSong = document.getElementById("bgSong");
+const musicBtn = document.getElementById("musicBtn");
+let audioCtx = null, synthTimer = null, isPlaying = false, noteStep = 0;
+const fallbackNotes = [261.63, 329.63, 392.0, 329.63, 293.66, 349.23, 440.0, 349.23];
+
+function playFallbackNote(){
+ if(!audioCtx || audioCtx.state !== "running") return;
+ const now = audioCtx.currentTime;
+ const osc = audioCtx.createOscillator();
+ const gain = audioCtx.createGain();
+ osc.type = "sine";
+ osc.frequency.value = fallbackNotes[noteStep % fallbackNotes.length];
+ gain.gain.setValueAtTime(.0001, now);
+ gain.gain.exponentialRampToValueAtTime(.03, now + .15);
+ gain.gain.exponentialRampToValueAtTime(.0001, now + 1.8);
+ osc.connect(gain);
+ gain.connect(audioCtx.destination);
+ osc.start(now);
+ osc.stop(now + 1.9);
+ noteStep++;
+}
+
+async function startFallbackSynth(){
+ const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+ if(!AudioContextClass) return;
+ if(!audioCtx) audioCtx = new AudioContextClass();
+ await audioCtx.resume();
+ playFallbackNote();
+ clearInterval(synthTimer);
+ synthTimer = setInterval(playFallbackNote, 900);
+}
+
+function stopFallbackSynth(){
+ clearInterval(synthTimer);
+ synthTimer = null;
+ if(audioCtx && audioCtx.state === "running") audioCtx.suspend();
+}
+
+musicBtn.onclick = async function(){
+ if(!isPlaying){
+  isPlaying = true;
+  musicBtn.classList.add("playing");
+  musicBtn.innerText = "♫ شغالة في الخلفية · إيقاف";
+  try{
+   await bgSong.play();
+  }catch(err){
+   await startFallbackSynth();
+  }
+ }else{
+  isPlaying = false;
+  musicBtn.classList.remove("playing");
+  musicBtn.innerText = "♫ شغّلي يا أميرة";
+  bgSong.pause();
+  stopFallbackSynth();
+ }
 };
 
 // قلوب متحركة
