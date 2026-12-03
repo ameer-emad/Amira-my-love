@@ -122,6 +122,13 @@ h1 span{color:#c77f91}
 .memory{
  border:1px solid #f0e1e0;border-radius:18px;
  overflow:hidden;background:#fffdfb;
+ cursor:pointer;
+ transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+.memory:hover{
+ transform:translateY(-3px);
+ box-shadow:0 12px 28px #875d6716;
+ border-color:#e2c3c9;
 }
 .photo{
  position:relative;
@@ -171,11 +178,37 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
  background:#fffaf6;border:1px solid #efd8dc;
  border-radius:25px;animation:appear .3s ease;
 }
+.modal-content.photo-modal{
+ max-width:700px;padding:26px;text-align:right;
+}
+.photo-modal-grid{
+ display:grid;grid-template-columns:1.1fr 1fr;gap:22px;align-items:center;
+}
+.photo-modal-img-wrap{
+ border-radius:18px;overflow:hidden;
+ background:linear-gradient(135deg,#f5e4e4,#f8efea);
+ border:1px solid #eed6da;min-height:240px;
+ display:grid;place-items:center;position:relative;
+}
+.photo-modal-img-wrap img{
+ width:100%;max-height:400px;object-fit:cover;display:block;
+}
+.photo-modal-caption{
+ padding:6px 4px;
+}
+.photo-modal-caption h2{
+ font:700 27px 'Amiri';margin:4px 0 10px;color:#653b4b;
+}
+.photo-modal-caption p{
+ font-size:14px;line-height:1.9;color:#7a5862;white-space:pre-line;margin:0;
+}
 .modal-content h2{font:700 29px 'Amiri';margin:6px 0 12px;color:#653b4b}
 .modal-content p{font-size:14px;line-height:2;color:#7a5862;white-space:pre-line;margin:0}
 .close{
- position:absolute;top:8px;left:15px;
- border:0;background:none;color:#b68b94;font-size:27px;
+ position:absolute;top:8px;left:15px;z-index:2;
+ border:0;background:#fffaf6cc;border-radius:50%;
+ width:34px;height:34px;line-height:1;
+ color:#b68b94;font-size:25px;
 }
 .floating{
  position:fixed;bottom:-30px;pointer-events:none;
@@ -190,6 +223,12 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
 @keyframes appear{
  from{opacity:0;transform:scale(.9)}
  to{opacity:1;transform:scale(1)}
+}
+@media(max-width:680px){
+ .modal-content.photo-modal{padding:22px 18px}
+ .photo-modal-grid{grid-template-columns:1fr;gap:14px}
+ .photo-modal-img-wrap{min-height:200px}
+ .photo-modal-caption{text-align:center}
 }
 @media(max-width:500px){
  h1{font-size:37px}
@@ -268,12 +307,12 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
 <section class="section">
  <div class="eyebrow">02 / OUR LITTLE WORLD</div>
  <h2>حكاياتنا الحلوة ❤️</h2>
- <p>أول مقابلة • خطوبتنا • زعلنا • ستيفن وإيلا</p>
+ <p>أول مقابلة • خطوبتنا • زعلنا • ستيفن وإيلا — اضغطي على أي صورة لفتحها مع رسالتها</p>
 
  <div class="memories">
 
   <!-- أول مقابلة لينا: 1.jpg, 2.jpg, 3.jpg -->
-  <div class="memory">
+  <div class="memory" onclick="openMemoryModal('./1.jpg', 'أول مقابلة لينا', 'اللحظة الأولى اللي خطفتي فيها قلبي وحسيت إن فيه حاجة مختلفة بدأت من هنا.', '♡')">
    <div class="photo">
     <img src="./1.jpg" alt="أول مقابلة لينا - 1" onload="this.classList.add('loaded')">
     <div class="fallback">♡<small>1.jpg · أول مقابلة</small></div>
@@ -284,7 +323,7 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
    </div>
   </div>
 
-  <div class="memory">
+  <div class="memory" onclick="openMemoryModal('./2.jpg', 'أول مقابلة لينا (٢)', 'أول كلام وضحكة بتلقائية خلت الوقت يجري من غير ما نحس.', '✿')">
    <div class="photo">
     <img src="./2.jpg" alt="أول مقابلة لينا - 2" onload="this.classList.add('loaded')">
     <div class="fallback">✿<small>2.jpg · أول مقابلة</small></div>
@@ -295,7 +334,7 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
    </div>
   </div>
 
-  <div class="memory">
+  <div class="memory" onclick="openMemoryModal('./3.jpg', 'أول مقابلة لينا (٣)', 'اليوم اللي بقى بداية لكل حكاية حلوة جاية في طريقنا.', '♡')">
    <div class="photo">
     <img src="./3.jpg" alt="أول مقابلة لينا - 3" onload="this.classList.add('loaded')">
     <div class="fallback">♡<small>3.jpg · أول مقابلة</small></div>
@@ -307,7 +346,7 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
   </div>
 
   <!-- خطوبتنا: 4.jpg, 5.jpg, 6.jpg -->
-  <div class="memory">
+  <div class="memory" onclick="openMemoryModal('./4.jpg', 'خطوبتنا', 'اليوم اللي بقيتي فيه ليا رسمياً قدام الدنيا كلها وقلبي مطمن.', '♥')">
    <div class="photo">
     <img src="./4.jpg" alt="خطوبتنا - 4" onload="this.classList.add('loaded')">
     <div class="fallback">♥<small>4.jpg · خطوبتنا</small></div>
@@ -318,7 +357,7 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
    </div>
   </div>
 
-  <div class="memory">
+  <div class="memory" onclick="openMemoryModal('./5.jpg', 'خطوبتنا (٢)', 'فرحتنا وضحكتنا اللي كانت باينة في كل تفصيلة في اليوم ده.', '✿')">
    <div class="photo">
     <img src="./5.jpg" alt="خطوبتنا - 5" onload="this.classList.add('loaded')">
     <div class="fallback">✿<small>5.jpg · خطوبتنا</small></div>
@@ -329,7 +368,7 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
    </div>
   </div>
 
-  <div class="memory">
+  <div class="memory" onclick="openMemoryModal('./6.jpg', 'خطوبتنا (٣)', 'أول خطوة حقيقية في طريق بيتنا وأحلامنا سوا.', '♡')">
    <div class="photo">
     <img src="./6.jpg" alt="خطوبتنا - 6" onload="this.classList.add('loaded')">
     <div class="fallback">♡<small>6.jpg · خطوبتنا</small></div>
@@ -341,7 +380,7 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
   </div>
 
   <!-- زعلنا: 7.jpg, 8.jpg -->
-  <div class="memory">
+  <div class="memory" onclick="openMemoryModal('./7.jpg', 'زعلنا', 'حتى لما بنزعل من بعض، بيفضل الحب أكبر من أي خصام أو سوء تفاهم.', '♡')">
    <div class="photo">
     <img src="./7.jpg" alt="زعلنا - 7" onload="this.classList.add('loaded')">
     <div class="fallback">♡<small>7.jpg · زعلنا</small></div>
@@ -352,7 +391,7 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
    </div>
   </div>
 
-  <div class="memory">
+  <div class="memory" onclick="openMemoryModal('./8.jpg', 'زعلنا ورضا بعض', 'أحلى حاجة بعد الزعل إننا بنرجع لبعض أقرب وأحن من الأول.', '♥')">
    <div class="photo">
     <img src="./8.jpg" alt="زعلنا - 8" onload="this.classList.add('loaded')">
     <div class="fallback">♥<small>8.jpg · زعلنا</small></div>
@@ -364,7 +403,7 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
   </div>
 
   <!-- ستيفن وإيلا أولادنا المستقبليين: 9.jpg, 10.jpg -->
-  <div class="memory">
+  <div class="memory" onclick="openMemoryModal('./9.jpg', 'ستيفن وإيلا (١)', 'أحلامنا اللي بنرسمها من دلوقتي لبيت مليان ضحك وأمان.', '✿')">
    <div class="photo">
     <img src="./9.jpg" alt="ستيفن وإيلا - 9" onload="this.classList.add('loaded')">
     <div class="fallback">✿<small>9.jpg · ستيفن وإيلا</small></div>
@@ -375,7 +414,7 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
    </div>
   </div>
 
-  <div class="memory">
+  <div class="memory" onclick="openMemoryModal('./10.jpg', 'ستيفن وإيلا (٢)', 'تفاصيل مستقبلنا ودلع أم أوميمة اللي مستنيين نعيشه سوا بإذن الله.', '♥')">
    <div class="photo">
     <img src="./10.jpg" alt="ستيفن وإيلا - 10" onload="this.classList.add('loaded')">
     <div class="fallback">♥<small>10.jpg · ستيفن وإيلا</small></div>
@@ -406,13 +445,30 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
 
 </main>
 
+<!-- نافذة عرض الرسائل والمواقف -->
 <div class="modal" id="modal">
- <div class="modal-content">
+ <div class="modal-content" id="modalBox">
   <button class="close" onclick="closeModal()">×</button>
-  <div style="font-size:30px;color:#d69aa7">✿</div>
-  <h2 id="modalTitle">رسالة ليكي</h2>
-  <p id="modalText"></p>
-  <div style="font-size:25px;color:#d69aa7">♡</div>
+  <div id="standardModalBody">
+   <div style="font-size:30px;color:#d69aa7">✿</div>
+   <h2 id="modalTitle">رسالة ليكي</h2>
+   <p id="modalText"></p>
+   <div style="font-size:25px;color:#d69aa7;margin-top:10px">♡</div>
+  </div>
+  <div id="photoModalBody" style="display:none">
+   <div class="photo-modal-grid">
+    <div class="photo-modal-img-wrap">
+     <img id="photoModalImg" src="" alt="" onload="this.style.display='block'" onerror="this.style.display='none'">
+     <div id="photoModalIcon" style="font-size:44px;color:#c28c98">♡</div>
+    </div>
+    <div class="photo-modal-caption">
+     <div style="font-size:20px;color:#d69aa7">✿</div>
+     <h2 id="photoModalTitle"></h2>
+     <p id="photoModalText"></p>
+     <div style="font-size:20px;color:#d69aa7;margin-top:12px">♡</div>
+    </div>
+   </div>
+  </div>
  </div>
 </div>
 
@@ -456,14 +512,42 @@ const momentMessages = [
 ];
 let momentIndex = 0;
 
+const modalEl = document.getElementById("modal");
+const modalBoxEl = document.getElementById("modalBox");
+const standardModalBody = document.getElementById("standardModalBody");
+const photoModalBody = document.getElementById("photoModalBody");
+
 function openModal(title,text){
- document.getElementById("modalTitle").innerText=title;
- document.getElementById("modalText").innerText=text;
- document.getElementById("modal").classList.add("show");
+ modalBoxEl.classList.remove("photo-modal");
+ photoModalBody.style.display = "none";
+ standardModalBody.style.display = "block";
+ document.getElementById("modalTitle").innerText = title;
+ document.getElementById("modalText").innerText = text;
+ modalEl.classList.add("show");
+}
+
+function openMemoryModal(imgSrc, title, text, icon){
+ modalBoxEl.classList.add("photo-modal");
+ standardModalBody.style.display = "none";
+ photoModalBody.style.display = "block";
+
+ const imgEl = document.getElementById("photoModalImg");
+ const iconEl = document.getElementById("photoModalIcon");
+ iconEl.innerText = icon || "♡";
+ imgEl.style.display = "none";
+ imgEl.alt = title;
+ imgEl.src = imgSrc;
+ if(imgEl.complete && imgEl.naturalWidth > 0){
+  imgEl.style.display = "block";
+ }
+
+ document.getElementById("photoModalTitle").innerText = title;
+ document.getElementById("photoModalText").innerText = text;
+ modalEl.classList.add("show");
 }
 
 function closeModal(){
- document.getElementById("modal").classList.remove("show");
+ modalEl.classList.remove("show");
 }
 
 function showLetter(){
@@ -476,8 +560,12 @@ function nextMomentMessage(){
  openModal("من مواقفنا الصغيرة ❤️", msg);
 }
 
-document.getElementById("modal").addEventListener("click",function(e){
+modalEl.addEventListener("click",function(e){
  if(e.target===this)closeModal();
+});
+
+document.addEventListener("keydown",function(e){
+ if(e.key==="Escape" && modalEl.classList.contains("show")) closeModal();
 });
 
 // تشغيل ملف song.mp3 في الخلفية داخل الصفحة (مع نغمة بديلة لو حصلت مشكلة تحميل)
