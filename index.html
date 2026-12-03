@@ -469,8 +469,9 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
 </div>
 
 <script>
-// تحقق غير مباشر لكلمة السر حتى لا تظهر نصاً صريحاً في مصدر الصفحة
-const PASS_DIGEST = 68275640;
+// كلمة السر للدخول
+const PASSCODE = "17102026";
+const PASS_DIGEST = computePassDigest(PASSCODE);
 
 function computePassDigest(str){
  let h = 2166136261;
@@ -868,3 +869,4 @@ function floatingHearts(){
 
 </body>
 </html>
+ 
