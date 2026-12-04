@@ -169,7 +169,7 @@ h1 span{color:#c77f91}
 .info h3{font:700 19px 'Amiri';margin:0}
 .info p{margin:4px 0 0;font-size:11px;color:#8e7278;line-height:1.6}
 
-/* سكشن الخيارات الـ 4 والصور الـ 4 */
+/* سكشن الخيارات الـ 4 والمشهد التفاعلي بالطول */
 .mood-box{
  margin-top:14px;padding:22px 18px;border-radius:24px;
  background:linear-gradient(145deg,#fffdfb,#faecee);
@@ -196,8 +196,8 @@ h1 span{color:#c77f91}
 .mood-stage{
  position:relative;border-radius:20px;overflow:hidden;
  background:linear-gradient(135deg,#f8ecee,#fdf4ef);
- border:1px solid #ebd2d8;min-height:245px;
- display:grid;place-items:center;padding:16px;
+ border:1px solid #ebd2d8;
+ display:flex;flex-direction:column;align-items:center;padding:18px 14px;
 }
 .mood-stage.shake-hit{
  animation:hitShake .28s ease;
@@ -209,10 +209,11 @@ h1 span{color:#c77f91}
  75%{transform:translate(-4px,-2px) rotate(-.6deg)}
 }
 .mood-media-wrap{
- position:relative;width:100%;max-width:340px;aspect-ratio:4/3;
- border-radius:16px;overflow:hidden;
+ position:relative;width:100%;max-width:390px;aspect-ratio:3/4;
+ border-radius:18px;overflow:hidden;
  background:#fff8f6;border:1px solid #e7ccd3;
  display:grid;place-items:center;user-select:none;
+ box-shadow:0 12px 26px #875d6714;
 }
 .mood-media-wrap.tappable{cursor:pointer}
 .mood-media-wrap img,
@@ -221,16 +222,16 @@ h1 span{color:#c77f91}
 }
 .mood-placeholder{
  position:absolute;inset:0;display:grid;place-items:center;
- align-content:center;gap:6px;padding:14px;text-align:center;
+ align-content:center;gap:8px;padding:18px;text-align:center;
  background:linear-gradient(135deg,#f8eaee,#fdf3ee);
- color:#8f5e6e;font-size:12px;
+ color:#8f5e6e;font-size:12.5px;line-height:1.7;
 }
-.mood-placeholder strong{font:700 20px 'Amiri';color:#653b4b}
+.mood-placeholder strong{font:700 22px 'Amiri';color:#653b4b}
 .mood-media-wrap.has-media .mood-placeholder{display:none}
 .stamp-mark{
  position:absolute;transform:translate(-50%,-50%) scale(.4);
  pointer-events:none;z-index:4;
- font-size:28px;line-height:1;
+ font-size:30px;line-height:1;
  filter:drop-shadow(0 3px 6px #49323b33);
  animation:stampPop .42s cubic-bezier(.2,1.35,.4,1) forwards;
 }
@@ -240,44 +241,13 @@ h1 span{color:#c77f91}
  100%{transform:translate(-50%,-50%) scale(1) rotate(0deg);opacity:.96}
 }
 .mood-caption-bar{
- width:100%;margin-top:12px;
+ width:100%;max-width:390px;margin-top:14px;
  display:flex;align-items:center;justify-content:space-between;
  gap:10px;flex-wrap:wrap;font-size:12px;color:#7e5765;
 }
 .mood-counter-pill{
  padding:4px 11px;border-radius:20px;
  background:#f7e5ea;color:#995c6f;font-size:11px;font-weight:700;
-}
-.four-photos-grid{
- display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
- margin-top:16px;
-}
-.four-photo-card{
- border:1px solid #eed7dd;border-radius:16px;
- overflow:hidden;background:#fffdfb;padding:0;text-align:center;
- transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
-}
-.four-photo-card:hover{
- transform:translateY(-3px);border-color:#d8a9b6;
- box-shadow:0 10px 22px #875d6714;
-}
-.four-photo-thumb{
- position:relative;height:110px;
- background:linear-gradient(135deg,#f6e5e9,#fbf2ed);
- display:grid;place-items:center;color:#ba7e8e;font-size:24px;
- overflow:hidden;
-}
-.four-photo-thumb img{
- width:100%;height:100%;object-fit:cover;display:block;
-}
-.four-photo-fallback{
- position:absolute;inset:0;display:grid;place-items:center;
- align-content:center;gap:2px;font-size:22px;
-}
-.four-photo-fallback small{font-size:10px;color:#9b6b7a}
-.four-photo-thumb img.loaded + .four-photo-fallback{display:none}
-.four-photo-label{
- padding:7px 6px;font-size:11.5px;font-weight:700;color:#683d4d;
 }
 
 /* قسم الدايرة العشوائية (جرعة حب) */
@@ -503,7 +473,7 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
  .photo-modal-img-wrap img{max-height:46vh}
  .photo-modal-caption{text-align:center}
  .shy-cards{grid-template-columns:1fr}
- .mood-choices,.four-photos-grid{grid-template-columns:repeat(2,1fr)}
+ .mood-choices{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:500px){
  h1,.shy-hero h1{font-size:35px}
@@ -594,11 +564,11 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
  <div class="memories" id="memoriesGrid"></div>
 </section>
 
-<!-- سكشن الـ 4 خيارات والـ 4 صور -->
+<!-- سكشن الخيارات الـ 4 والمشهد التفاعلي بالطول -->
 <section class="section" id="moodSection">
  <div class="eyebrow">02.5 / PICK YOUR MOOD</div>
  <h2>إنتي عايزة إيه دلوقتي؟ 💕</h2>
- <p>اختاري خيار من الأربعة وشوفي التفاعل، وكمان تحتهم ٤ صور لحالاتكم اللطيفة</p>
+ <p>اختاري خيار من الأربعة وشوفي التفاعل</p>
 
  <div class="mood-box">
   <div class="mood-choices" id="moodChoices">
@@ -625,22 +595,20 @@ footer h3{font:700 22px 'Amiri';color:#754b59}
     <video id="moodVideo" src="./kiss.mp4" controls playsinline loop style="display:none"></video>
     <img id="moodImage" src="" alt="مشهد تفاعلي" style="display:none">
     <div class="mood-placeholder" id="moodPlaceholder">
-     <div id="moodPlaceholderIcon" style="font-size:34px">💋</div>
+     <div id="moodPlaceholderIcon" style="font-size:36px">💋</div>
      <strong id="moodPlaceholderTitle">فيديو بوسة ليكي</strong>
      <small id="moodPlaceholderDesc">ارفع ملف kiss.mp4 بجانب الصفحة ليظهر الفيديو القصير هنا</small>
     </div>
    </div>
 
    <div class="mood-caption-bar">
-    <span id="moodHintText">دوسي تشغيل على الفيديو القصير عشان تشوفيه ❤️</span>
+    <span id="moodHintText">فيديو قصير ليكي وبيعيد نفسه تلقائياً 💋</span>
     <div style="display:flex;align-items:center;gap:8px">
      <span class="mood-counter-pill" id="moodCounterBadge">فيديو قصير</span>
      <button type="button" class="ghost-btn" id="clearStampsBtn" onclick="clearMoodStamps()" style="display:none">مسح العلامات</button>
     </div>
    </div>
   </div>
-
-  <div class="four-photos-grid" id="fourMoodPhotos"></div>
  </div>
 </section>
 
@@ -812,45 +780,7 @@ document.getElementById("shyBackToHome").addEventListener("click", function(){
  switchRoute("home");
 });
 
-// سكشن الـ 4 خيارات والـ 4 صور
-const fourMoodPhotosData = [
- {
-  src: "./mood-1.jpg",
-  label: "بوسة ليكي 💋",
-  mood: "want_kiss",
-  icon: "💋"
- },
- {
-  src: "./mood-2.jpg",
-  label: "حضن دافي 🤗",
-  mood: "want_hug",
-  icon: "🤗"
- },
- {
-  src: "./mood-3.jpg",
-  label: "بوسني هنا 😘",
-  mood: "kiss_me",
-  icon: "😘"
- },
- {
-  src: "./mood-4.jpg",
-  label: "اضربني هنا 👊",
-  mood: "hit_me",
-  icon: "👊"
- }
-];
-
-const fourMoodPhotosEl = document.getElementById("fourMoodPhotos");
-fourMoodPhotosEl.innerHTML = fourMoodPhotosData.map(item => `
- <button type="button" class="four-photo-card" onclick="selectMood('${item.mood}')">
-  <div class="four-photo-thumb">
-   <img src="${item.src}" alt="${item.label}" onload="this.classList.add('loaded')" onerror="this.style.display='none'">
-   <div class="four-photo-fallback">${item.icon}<small>${item.label}</small></div>
-  </div>
-  <div class="four-photo-label">${item.label}</div>
- </button>
-`).join("");
-
+// سكشن الخيارات الـ 4 والمشهد التفاعلي
 const moodVideoEl = document.getElementById("moodVideo");
 const moodImageEl = document.getElementById("moodImage");
 const moodMediaWrapEl = document.getElementById("moodMediaWrap");
@@ -862,10 +792,33 @@ const moodHintTextEl = document.getElementById("moodHintText");
 const moodCounterBadgeEl = document.getElementById("moodCounterBadge");
 const clearStampsBtnEl = document.getElementById("clearStampsBtn");
 
+const SLOW_VIDEO_RATE = 0.85;
 let currentMood = "want_kiss";
 let kissMarksCount = 0;
 let hitMarksCount = 0;
 let sfxCtx = null;
+
+function applySlowVideoLoop(videoEl){
+ videoEl.loop = true;
+ videoEl.playbackRate = SLOW_VIDEO_RATE;
+ videoEl.defaultPlaybackRate = SLOW_VIDEO_RATE;
+}
+
+applySlowVideoLoop(moodVideoEl);
+
+moodVideoEl.addEventListener("loadedmetadata", function(){
+ applySlowVideoLoop(moodVideoEl);
+});
+
+moodVideoEl.addEventListener("play", function(){
+ moodVideoEl.playbackRate = SLOW_VIDEO_RATE;
+});
+
+moodVideoEl.addEventListener("ended", function(){
+ moodVideoEl.currentTime = 0;
+ moodVideoEl.playbackRate = SLOW_VIDEO_RATE;
+ moodVideoEl.play().catch(() => {});
+});
 
 function playMoodSfx(type){
  try{
@@ -931,14 +884,35 @@ function syncStageMediaVisibility(isVideo){
 }
 
 moodVideoEl.addEventListener("loadeddata", function(){
- if(currentMood === "want_kiss") moodMediaWrapEl.classList.add("has-media");
+ if(currentMood === "want_kiss" || currentMood === "want_hug"){
+  moodMediaWrapEl.classList.add("has-media");
+  applySlowVideoLoop(moodVideoEl);
+ }
+});
+moodVideoEl.addEventListener("error", function(){
+ if(currentMood === "want_kiss" || currentMood === "want_hug"){
+  moodMediaWrapEl.classList.remove("has-media");
+ }
 });
 moodImageEl.addEventListener("load", function(){
- if(currentMood !== "want_kiss") moodMediaWrapEl.classList.add("has-media");
+ if(currentMood === "kiss_me" || currentMood === "hit_me"){
+  moodMediaWrapEl.classList.add("has-media");
+ }
 });
 moodImageEl.addEventListener("error", function(){
- if(currentMood !== "want_kiss") moodMediaWrapEl.classList.remove("has-media");
+ if(currentMood === "kiss_me" || currentMood === "hit_me"){
+  moodMediaWrapEl.classList.remove("has-media");
+ }
 });
+
+function loadStageVideo(src){
+ moodMediaWrapEl.classList.remove("has-media");
+ moodVideoEl.src = src;
+ applySlowVideoLoop(moodVideoEl);
+ moodVideoEl.load();
+ syncStageMediaVisibility(true);
+ moodVideoEl.play().catch(() => {});
+}
 
 function selectMood(moodKey){
  currentMood = moodKey;
@@ -950,21 +924,19 @@ function selectMood(moodKey){
  clearStampsBtnEl.style.display = "none";
 
  if(moodKey === "want_kiss"){
-  syncStageMediaVisibility(true);
+  loadStageVideo("./kiss.mp4");
   moodPlaceholderIconEl.innerText = "💋";
   moodPlaceholderTitleEl.innerText = "فيديو بوسة ليكي";
-  moodPlaceholderDescEl.innerText = "حط ملف الفيديو باسم kiss.mp4 بجانب الصفحة عشان يشتغل هنا";
-  moodHintTextEl.innerText = "فيديو قصير مخصوص ليكي يا أميرة 💋";
-  moodCounterBadgeEl.innerText = "فيديو قصير";
-  moodVideoEl.play().catch(() => {});
+  moodPlaceholderDescEl.innerText = "ارفع ملف الفيديو باسم kiss.mp4 بجانب الصفحة ليظهر هنا";
+  moodHintTextEl.innerText = "فيديو قصير ليكي وبيعيد نفسه تلقائياً 💋";
+  moodCounterBadgeEl.innerText = "إعادة تلقائية · بطيء";
  }else if(moodKey === "want_hug"){
-  moodImageEl.src = "./hug.jpg";
-  syncStageMediaVisibility(false);
+  loadStageVideo("./hug.mp4");
   moodPlaceholderIconEl.innerText = "🤗";
-  moodPlaceholderTitleEl.innerText = "حضن دافي ليكي";
-  moodPlaceholderDescEl.innerText = "حط صورة الحضن باسم hug.jpg بجانب الصفحة عشان تظهر هنا";
-  moodHintTextEl.innerText = "حضن كبير مليان أمان وحب ليكي يا بنوتي 🤗❤️";
-  moodCounterBadgeEl.innerText = "لحظة حضن";
+  moodPlaceholderTitleEl.innerText = "فيديو حضن دافي ليكي";
+  moodPlaceholderDescEl.innerText = "ارفع ملف الفيديو باسم hug.mp4 بجانب الصفحة ليظهر هنا";
+  moodHintTextEl.innerText = "حضن دافي ليكي وبيعيد نفسه تلقائياً 🤗❤️";
+  moodCounterBadgeEl.innerText = "إعادة تلقائية · بطيء";
  }else if(moodKey === "kiss_me"){
   moodImageEl.src = "./amir-face.jpg";
   syncStageMediaVisibility(false);
@@ -972,7 +944,7 @@ function selectMood(moodKey){
   clearStampsBtnEl.style.display = "inline-block";
   moodPlaceholderIconEl.innerText = "😘";
   moodPlaceholderTitleEl.innerText = "دوسي على أي حتة في الصورة";
-  moodPlaceholderDescEl.innerText = "حط صورتك باسم amir-face.jpg عشان تطبع بوسات في أي مكان تدوسي عليه";
+  moodPlaceholderDescEl.innerText = "ارفع صورتك باسم amir-face.jpg عشان تطبع بوسات في أي مكان تدوسي عليه";
   moodHintTextEl.innerText = "دوسي على أي مكان في الصورة واطبعي بوسة 💋";
   moodCounterBadgeEl.innerText = `${kissMarksCount} بوسة`;
  }else if(moodKey === "hit_me"){
@@ -982,7 +954,7 @@ function selectMood(moodKey){
   clearStampsBtnEl.style.display = "inline-block";
   moodPlaceholderIconEl.innerText = "👊";
   moodPlaceholderTitleEl.innerText = "دوسي على أي مكان في الصورة";
-  moodPlaceholderDescEl.innerText = "حط صورتك باسم amir-punch.jpg عشان يظهر بوكس في المكان اللي تضربي فيه";
+  moodPlaceholderDescEl.innerText = "ارفع صورتك باسم amir-punch.jpg عشان يظهر بوكس في المكان اللي تضربي فيه";
   moodHintTextEl.innerText = "دوسي على أي حتة في الصورة عشان يجيلك بوكس 👊💥";
   moodCounterBadgeEl.innerText = `${hitMarksCount} بوكس`;
  }
